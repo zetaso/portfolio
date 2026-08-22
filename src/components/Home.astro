@@ -1,0 +1,130 @@
+<section class="container">
+  <div class="column">
+    <h1>hi! nicolas here<br />a software engineer_</h1>
+    <p>
+      i <strong>design</strong>, <strong>develop</strong> and <strong
+        >deploy</strong
+      >
+      &nbsp;web apps_<br />tailor <strong>data analytics</strong> dashboards for <i
+        >anyone</i
+      >_<br />create interactive <strong>map data</strong> visualisation_
+      <br />
+      <br />
+      and i <strong>love</strong> what i do!
+      <br />
+      check my <i>projects</i> right away_
+    </p>
+    <div class="buttons">
+      <button class="cta"><p>hire me</p></button>
+      <a href="https://github.com/zetaso" class="icon-container">
+        <img src="github.png" alt="" class="icon" />
+      </a>
+      <a href="https://www.linkedin.com/in/zetaso/" class="icon-container">
+        <img src="linkedin.png" alt="" class="icon" />
+      </a>
+    </div>
+  </div>
+  <img src="hook_rope.png" alt="" class="hook doodle" />
+  <img src="whale.png" alt="" class="whale doodle" />
+</section>
+
+<style>
+  .container {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+
+    /* outline: 1px dashed #aaa; */
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    /* gap: 16px; */
+
+    /* outline: 1px dashed #aaa; */
+  }
+
+  h1 {
+    /* outline: 1px dashed #aaa; */
+  }
+
+  p {
+    margin: 0px;
+  }
+
+  .column > p {
+    color: #777;
+  }
+
+  .doodle {
+    zoom: 0.25;
+    /* outline: 1px dashed #aaa; */
+  }
+
+  .hook {
+    transform: scaleX(-1) translateY(-58%);
+  }
+
+  .buttons {
+    height: 36px;
+    margin: 32px 0 0 0;
+    align-items: center;
+    display: flex;
+    gap: 32px;
+  }
+
+  .cta {
+    padding: 0;
+    border: none;
+    outline: 3px solid #151515;
+
+    height: 100%;
+    padding: 0 12px;
+    border-radius: 8px;
+
+    rotate: -2deg;
+
+    background-color: transparent;
+    font-family: "Google Sans Code", monospace;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .cta p {
+    rotate: 2deg;
+  }
+
+  .cta:hover {
+    outline-offset: 3px;
+  }
+
+  .cta:hover p {
+    font-weight: bold;
+    color: #151515;
+  }
+
+  .icon-container {
+    height: 100%;
+
+    outline: 3px solid #151515;
+    border-radius: 8px;
+    rotate: -2deg;
+
+    aspect-ratio: 1;
+    width: auto;
+
+    display: flex;
+  }
+
+  .icon-container:hover {
+    outline-offset: 3px;
+  }
+
+  .icon {
+    rotate: 2deg;
+  }
+</style>
