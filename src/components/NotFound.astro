@@ -1,0 +1,45 @@
+<div class="container">
+  <p>page not found, <a href="/">go home</a></p>
+  <div class="figures">
+    <img src="/fish.png" alt="fish doodle" class="fish" />
+    <img src="/shark.png" alt="shark doodle" class="shark" />
+  </div>
+</div>
+
+<style>
+  p {
+    text-align: center;
+  }
+
+  .container {
+    max-width: 800px;
+    width: 100%;
+    height: 306.25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 50px;
+  }
+
+  .figures {
+    width: 100%;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  img {
+    zoom: 0.25;
+  }
+
+  .fish {
+  }
+
+  .shark {
+    transform: scaleX(-1);
+  }
+</style>
