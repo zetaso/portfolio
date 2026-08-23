@@ -1,0 +1,165 @@
+---
+const { src, width, height } = Astro.props;
+---
+
+<rough-icon data-src={src} data-width={width} data-height={height}></rough-icon>
+
+<script>
+  import rough from "roughjs";
+
+  class RoughIcon extends HTMLElement {
+    async connectedCallback() {
+      if (this.dataset.rendered === "true") return;
+      this.dataset.rendered = "true";
+
+      // props reading
+      const svgUrl = this.dataset.src;
+
+      let targetWidth = this.dataset.width
+        ? parseFloat(this.dataset.width)
+        : null;
+
+      let targetHeight = this.dataset.height
+        ? parseFloat(this.dataset.height)
+        : null;
+
+      // check source svg was passed
+      if (!svgUrl) return;
+
+      try {
+        const response = await fetch(svgUrl);
+        const svgText = await response.text();
+
+        const parser = new DOMParser();
+        const svgDoc = parser.parseFromString(svgText, "image/svg+xml");
+        const originalSvg = svgDoc.querySelector("svg");
+
+        // let consider 64x64 the default svg size
+        let baseWidth = 64;
+        let baseHeight = 64;
+
+        // get default pixel size of svg without any scaling
+        if (originalSvg) {
+          const viewBox = originalSvg.getAttribute("viewBox");
+          if (viewBox) {
+            const parts = viewBox.split(/[\s,]+/).map(Number);
+            if (parts.length === 4) {
+              baseWidth = parts[2];
+              baseHeight = parts[3];
+            }
+          } else {
+            const w = parseFloat(originalSvg.getAttribute("width")!);
+            const h = parseFloat(originalSvg.getAttribute("height")!);
+            if (!isNaN(w)) baseWidth = w;
+            if (!isNaN(h)) baseHeight = h;
+          }
+          console.log({ baseWidth, baseHeight });
+        }
+
+        const ratio = baseWidth / baseHeight;
+        const padding = 2;
+
+        let finalWidth, finalHeight;
+        let finalContainerWidth, finalContainerHeight;
+        let scaleFactor;
+
+        if (targetWidth || targetHeight) {
+          if (targetWidth && targetHeight == null) {
+            targetHeight = (baseHeight * targetWidth) / baseWidth;
+          } else if (targetHeight && targetWidth == null) {
+            targetWidth = (baseWidth * targetHeight) / baseHeight;
+          }
+        } else {
+          targetWidth = baseWidth;
+          targetHeight = baseHeight;
+        }
+
+        console.log({ targetWidth, targetHeight });
+
+        const scaleFactorWidth = targetWidth / baseWidth;
+        const scaleFactorHeight = targetHeight / baseHeight;
+        scaleFactor = Math.min(scaleFactorWidth, scaleFactorHeight);
+
+        // Scale the container proportionally so it keeps the aspect ratio
+        finalWidth = baseWidth * scaleFactor;
+        finalHeight = baseHeight * scaleFactor;
+
+        console.log({ finalWidth, finalHeight });
+
+        const scaleInverse = 1 / scaleFactor;
+
+        const svgNamespace = "http://www.w3.org/2000/svg";
+        const container = document.createElementNS(svgNamespace, "svg");
+        container.setAttribute("width", targetWidth.toString());
+        container.setAttribute("height", targetHeight.toString());
+        container.setAttribute("display", "flex");
+
+        const w = baseWidth * (finalWidth / (finalWidth - 2 * padding));
+        const h = baseHeight * (finalHeight / (finalHeight - 2 * padding));
+        const x = -padding * (w / finalWidth);
+        const y = -padding * (h / finalHeight);
+
+        // Keep the viewBox logic simple - rely on original or base dimensions
+        container.setAttribute(
+          "viewBox",
+          // originalSvg.getAttribute("viewBox"),
+          `${x} ${y} ${w} ${h}`,
+        );
+
+        this.appendChild(container);
+
+        const rc = rough.svg(container);
+
+        const paths = Array.from(svgDoc.querySelectorAll("path")).filter(
+          (path) => {
+            const pathData = path.getAttribute("d");
+            if (!pathData) return false;
+            const display = path.style.display || path.getAttribute("display");
+            const visibility =
+              path.style.visibility || path.getAttribute("visibility");
+            const opacity = path.style.opacity || path.getAttribute("opacity");
+            return (
+              display !== "none" && visibility !== "hidden" && opacity !== "0"
+            );
+          },
+        );
+
+        const roughness = 1 * scaleInverse;
+        const bowing = 0.5 * scaleInverse;
+        const strokeWidth = 4 * scaleInverse;
+
+        const renderFrame = () => {
+          while (container.firstChild) {
+            container.removeChild(container.firstChild);
+          }
+
+          paths.forEach((path) => {
+            const pathData = path.getAttribute("d");
+
+            const roughNode = rc.path(pathData, {
+              roughness: roughness,
+              bowing: bowing,
+              stroke: "#151515",
+              strokeWidth: strokeWidth,
+              preserveVertices: true,
+            });
+
+            roughNode.setAttribute("stroke-linecap", "round");
+            roughNode.setAttribute("stroke-linejoin", "round");
+
+            container.appendChild(roughNode);
+          });
+        };
+
+        renderFrame();
+        setInterval(renderFrame, 125);
+      } catch (err) {
+        console.error("Failed to load SVG:", err);
+      }
+    }
+  }
+
+  if (!customElements.get("rough-icon")) {
+    customElements.define("rough-icon", RoughIcon);
+  }
+</script>

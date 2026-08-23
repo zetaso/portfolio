@@ -1,8 +1,14 @@
+---
+import Rough from "./Rough.astro";
+---
+
 <div class="container">
   <p>under construction</p>
   <div class="figures">
-    <img src="/dolphin.png" alt="dolphin doodle" class="dolphin" />
-    <img src="/cone.png" alt="cone doodle" class="cone" />
+    <Rough src="dolphin.svg" />
+    <div class="cone">
+      <Rough src="cone.svg" />
+    </div>
   </div>
 </div>
 
@@ -23,11 +29,7 @@
     align-items: start;
   }
 
-  img {
-    zoom: 0.25;
-  }
-
   .cone {
-    margin-top: 400px;
+    margin-top: 100px;
   }
 </style>
