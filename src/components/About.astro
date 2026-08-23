@@ -1,14 +1,67 @@
-<div class="container">
-  <section id="about">about</section>
-</div>
+---
+import Rough from "./Rough.astro";
+---
+
+<section class="container">
+  <div class="row">
+    <div class="figure">
+      <!-- <img src="dolphin.png" alt="dolphin doodle" class="doodle" /> -->
+      <Rough src="dolphin.svg" />
+    </div>
+    <div class="column">
+      <!-- <h1>about me_</h1> -->
+      <strong>about:</strong>
+      <p>&nbsp;&nbsp;me:</p>
+      <p>&nbsp;&nbsp;&nbsp;&nbsp;name: "nicolas rojas"</p>
+      <p>&nbsp;&nbsp;&nbsp;&nbsp;age: 26</p>
+      <p>&nbsp;&nbsp;&nbsp;&nbsp;what: "a young developer with big dreams"</p>
+      <p>&nbsp;&nbsp;location:</p>
+      <p>&nbsp;&nbsp;&nbsp;- "concepción, chile"</p>
+    </div>
+  </div>
+</section>
 
 <style>
   .container {
+    padding: 0 160px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* outline: 1px dashed #aaa; */
   }
 
-  section {
-    max-width: 1080px;
-    min-height: 100vh;
-    margin: auto;
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+
+    /* outline: 1px dashed #aaa; */
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+
+    /* outline: 1px dashed #aaa; */
+  }
+
+  .column p {
+    margin: 0;
+  }
+
+  .doodle {
+    zoom: 0.25;
+    /* outline: 1px dashed #aaa; */
+  }
+
+  .figure {
+    flex: 2;
+  }
+
+  .row p {
+    flex: 3;
   }
 </style>

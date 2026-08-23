@@ -1,13 +1,60 @@
+---
+import Rough from "./Rough.astro";
+
+// import rough from "roughjs";
+---
+
+<!-- 
+<script define:vars={{ rough }}>
+  async function drawRoughSVG(svgUrl) {
+    // 1. Initialize Rough.js on our empty container
+    const container = document.getElementById("rough-container");
+    const rc = rough.svg(container);
+
+    // 2. Fetch the raw SVG text
+    const response = await fetch(svgUrl);
+    const svgText = await response.text();
+
+    // 3. Parse the text into a real DOM structure
+    const parser = new DOMParser();
+    const svgDoc = parser.parseFromString(svgText, "image/svg+xml");
+
+    // 4. Find all paths in the imported SVG
+    const paths = svgDoc.querySelectorAll("path");
+
+    // 5. Draw each path onto our target container
+    paths.forEach((path) => {
+      const pathData = path.getAttribute("d");
+
+      // Create the rough version of the path
+      const roughNode = rc.path(pathData, {
+        roughness: 1, // How sketchy it looks (default is 1)
+        bowing: 1, // Line bowing
+        stroke: "#151515", // Outline color
+        strokeWidth: 3,
+        // curveTightness: 10,
+        preserveVertices: true,
+        // disableMultiStroke: true,
+      });
+
+      // Append the generated sketchy path to the DOM
+      roughNode.setAttribute("stroke-linecap", "round");
+      roughNode.setAttribute("stroke-linejoin", "round");
+      container.appendChild(roughNode);
+    });
+  } --><!-- 
+  // Execute the function
+  // drawRoughSVG("whale.svg");
+</script> -->
 <section class="container">
   <div class="column">
     <h1>hi! nicolas here<br />a software engineer_</h1>
     <p>
-      i <strong>design</strong>, <strong>develop</strong> and <strong
-        >deploy</strong
-      >
-      &nbsp;web apps_<br />tailor <strong>data analytics</strong> dashboards for <i
-        >anyone</i
-      >_<br />create interactive <strong>map data</strong> visualisation_
+      i design/develop/deploy <strong>web apps</strong>_<br />tailor <strong
+        >data analytics</strong
+      > dashboards for <i>anyone</i>_<br />create interactive <strong
+        >map data</strong
+      > visualisations_
       <br />
       <br />
       and i <strong>love</strong> what i do!
@@ -24,18 +71,21 @@
       </a>
     </div>
   </div>
-  <img src="hook_rope.png" alt="" class="hook doodle" />
-  <img src="whale.png" alt="" class="whale doodle" />
+  <!-- <div class="hook">
+    <Rough src="hook.svg" height={400} />
+  </div> -->
+  <Rough src="whale.svg" width={400} />
 </section>
 
 <style>
   .container {
-    min-height: 100vh;
+    height: 100vh;
+    margin: auto;
 
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 48px;
+    gap: 24px;
 
     /* outline: 1px dashed #aaa; */
   }
@@ -46,10 +96,6 @@
     align-items: start;
     /* gap: 16px; */
 
-    /* outline: 1px dashed #aaa; */
-  }
-
-  h1 {
     /* outline: 1px dashed #aaa; */
   }
 
@@ -67,7 +113,7 @@
   }
 
   .hook {
-    transform: scaleX(-1) translateY(-58%);
+    transform: scaleX(-1) translateY(-310px);
   }
 
   .buttons {
@@ -76,6 +122,8 @@
     align-items: center;
     display: flex;
     gap: 32px;
+
+    /* outline: 1px dashed #aaa; */
   }
 
   .cta {

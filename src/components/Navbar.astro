@@ -1,76 +1,88 @@
+---
+import Rough from "./Rough.astro";
+---
+
 <div class="container">
   <div class="navbar">
     <a class="logo" href="#">
-      <img src="cetaceo_light.png" alt="cetaceo.dev logo" height="64px" />
-      <p>cetaceo.dev</p>
+      <!-- <img src="cetaceo_light.png" alt="cetaceo.dev logo" height="64px" /> -->
+      <!-- <img src="icon.svg" alt="cetaceo.dev logo" height="36px" /> -->
+      <Rough src="icon.svg" height={36} />
+      <p><strong>cetaceo</strong>.dev</p>
+      <div class="buttons google-sans-code">
+        <a href="#"><p>home</p></a>
+        <a href="#about"><p>about</p></a>
+        <a href="#projects"><p>projects</p></a>
+        <a href="#contact"><p>contact</p></a>
+      </div>
     </a>
-    <div class="buttons google-sans-code">
-      <a href="#"><p>home</p></a>
-      <a href="#about"><p>about</p></a>
-      <a href="#projects"><p>projects</p></a>
-      <a href="#contact"><p>contact</p></a>
-    </div>
   </div>
+
+  <style>
+    .container {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+    }
+
+    .navbar {
+      position: fixed;
+
+      width: 100%;
+      max-width: 1200px;
+
+      height: 64px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      margin: 0;
+      text-decoration: none;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo p {
+      margin: 0;
+    }
+
+    .numbers,
+    .buttons {
+      display: flex;
+      gap: 32px;
+    }
+
+    .buttons a {
+      color: #999;
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+    }
+
+    .buttons a p {
+      position: relative;
+      max-width: 100%;
+    }
+
+    .buttons a:hover p {
+      font-weight: bold;
+    }
+
+    .buttons a:hover p::after {
+      position: absolute;
+      content: "_";
+      font-weight: normal;
+    }
+  </style>
 </div>
-
-<style>
-  .container {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-  }
-
-  .navbar {
-    position: fixed;
-
-    width: 100%;
-    max-width: 1200px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  a {
-    margin: 0 !important;
-    text-decoration: none;
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .logo p {
-    margin: 0;
-  }
-
-  .numbers,
-  .buttons {
-    display: flex;
-    gap: 32px;
-  }
-
-  .buttons a {
-    color: #999;
-    display: flex;
-    align-items: center;
-    padding: 8px 12px;
-  }
-
-  .buttons a p {
-    position: relative;
-    max-width: 100%;
-  }
-
-  .buttons a:hover p {
-    font-weight: bold;
-  }
-
-  .buttons a:hover p::after {
-    position: absolute;
-    content: "_";
-    font-weight: normal;
-  }
-</style>
