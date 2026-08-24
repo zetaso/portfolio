@@ -32,6 +32,28 @@
     box-sizing: border-box !important;
     color: #151515;
   }
+
+  :root {
+    color-scheme: light dark;
+
+    --bg-color: light-dark(#fafaf0, #151515);
+    --text-color: light-dark(#151515, #efefef);
+    --accent-color: light-dark(#000, #fafaf0);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+  }
+
+  button,
+  a {
+    background-color: var(--accent-color);
+  }
 </style>
 
 <style>
@@ -40,7 +62,6 @@
     margin: 0;
     width: 100%;
     height: 100vh;
-    background-color: #fafaf0;
 
     display: flex;
     justify-content: center;

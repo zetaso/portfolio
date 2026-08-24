@@ -1,6 +1,41 @@
 ---
 import Rough from "./Rough.astro";
+
+const dark = true;
 ---
+
+<script>
+  const themeToggleBtn = document.getElementById("theme-toggle");
+  const rootElement = document.documentElement; // Targets the <html> element
+
+  // 1. Fetch saved preference from storage
+  const savedTheme = localStorage.getItem("theme");
+
+  // 2. If a preference exists, apply it (otherwise the browser defaults to OS settings)
+  if (savedTheme) {
+    rootElement.setAttribute("data-theme", savedTheme);
+  }
+
+  themeToggleBtn.addEventListener("click", () => {
+    // 3. Determine current active state
+    let currentTheme = rootElement.getAttribute("data-theme");
+
+    // 4. Resolve explicit theme if currently letting the OS choose
+    if (!currentTheme) {
+      const systemIsDark = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+      currentTheme = systemIsDark ? "dark" : "light";
+    }
+
+    // 5. Flip the state
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    // 6. Update the DOM attribute and persistent storage
+    rootElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
+  });
+</script>
 
 <div class="container">
   <div class="navbar">
@@ -14,6 +49,9 @@ import Rough from "./Rough.astro";
         <a href="#about"><p>about</p></a>
         <a href="#projects"><p>projects</p></a>
         <a href="#contact"><p>contact</p></a>
+        <button id="theme-toggle">
+          {dark ? <Rough src="moon.svg" /> : <Rough src="sun.svg" />}
+        </button>
       </div>
     </a>
   </div>
@@ -40,6 +78,7 @@ import Rough from "./Rough.astro";
 
     p {
       margin: 0;
+      /* color: inherit; */
     }
 
     a {
@@ -64,7 +103,7 @@ import Rough from "./Rough.astro";
     }
 
     .buttons a {
-      color: #999;
+      /* color: #999; */
       display: flex;
       align-items: center;
       padding: 8px 12px;
@@ -83,6 +122,12 @@ import Rough from "./Rough.astro";
       position: absolute;
       content: "_";
       font-weight: normal;
+    }
+
+    button {
+      background-color: transparent;
+      padding: 8px;
+      border: none;
     }
   </style>
 </div>

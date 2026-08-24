@@ -1,11 +1,23 @@
 ---
-const { src, width, height } = Astro.props;
+const { src, width, height, stroke, strokeWidth, thin } = Astro.props;
 ---
 
-<rough-icon data-src={src} data-width={width} data-height={height}></rough-icon>
+<rough-icon
+  data-src={src}
+  data-width={width}
+  data-height={height}
+  data-strokeWidth={strokeWidth}
+  data-stroke={stroke}
+  data-thin={thin}
+>
+</rough-icon>
 
 <script>
   import rough from "roughjs";
+
+  const defaultColor = window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "#151515"
+    : "fafaf0";
 
   class RoughIcon extends HTMLElement {
     async connectedCallback() {
@@ -14,6 +26,9 @@ const { src, width, height } = Astro.props;
 
       // props reading
       const svgUrl = this.dataset.src;
+      const stroke = this.dataset.stroke ?? defaultColor;
+      const strokeWidth = parseInt(this.dataset.strokeWidth!) ?? 4;
+      const thin = this.dataset.thin ?? false;
 
       let targetWidth = this.dataset.width
         ? parseFloat(this.dataset.width)
@@ -126,7 +141,7 @@ const { src, width, height } = Astro.props;
 
         const roughness = 1 * scaleInverse;
         const bowing = 0.5 * scaleInverse;
-        const strokeWidth = 4 * scaleInverse;
+        const finalStrokeWidth = strokeWidth * scaleInverse;
 
         const renderFrame = () => {
           while (container.firstChild) {
@@ -139,9 +154,10 @@ const { src, width, height } = Astro.props;
             const roughNode = rc.path(pathData, {
               roughness: roughness,
               bowing: bowing,
-              stroke: "#151515",
-              strokeWidth: strokeWidth,
+              stroke: stroke,
+              strokeWidth: finalStrokeWidth,
               preserveVertices: true,
+              disableMultiStroke: thin,
             });
 
             roughNode.setAttribute("stroke-linecap", "round");
