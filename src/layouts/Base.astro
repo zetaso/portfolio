@@ -1,0 +1,187 @@
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
+    <link rel="icon" href="/favicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Red+Hat+Mono:ital,wght@0,300..700;1,300..700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta name="generator" content={Astro.generator} />
+    <title>cetaceo.dev</title>
+  </head>
+  <body class="inter">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+
+    --bg-color: light-dark(#fafaf0, #0f0f0f);
+    --text-color: light-dark(#151515, #bbb);
+    --accent-color: light-dark(#0f0f0f, #fafaf0);
+    --icon-stroke: light-dark(#0f0f0f, #fafaf0);
+    --icon: light-dark("sun.svg", "moon.svg");
+  }
+
+  /* 2. Overwrite the engine's scheme when the user forces a choice */
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  .show-in-dark {
+    display: none;
+  }
+  .show-in-light {
+    display: block;
+  }
+
+  :root[data-theme="dark"] .show-in-light {
+    display: none;
+  }
+  :root[data-theme="dark"] .show-in-dark {
+    display: block;
+  }
+
+  /* 3. When system is dark AND user hasn't forced light mode */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .show-in-light {
+      display: none;
+    }
+    :root:not([data-theme="light"]) .show-in-dark {
+      display: block;
+    }
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+  }
+
+  button,
+  a {
+    color: var(--text-color);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  b,
+  strong {
+    color: var(--accent-color);
+  }
+
+  /* //////////////////////////////// */
+
+  html,
+  body,
+  * {
+    box-sizing: border-box !important;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  /* a {
+    font-family: "Roboto Mono", monospace !important;
+  } */
+
+  h1 {
+    font-size: 36px;
+  }
+
+  button {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Red Hat Mono", monospace;
+    font-optical-sizing: auto;
+    /* font-weight: 400; */
+    font-style: normal;
+    letter-spacing: -0.02em !important;
+  }
+
+  p {
+    font-size: 18px;
+  }
+
+  .roboto-mono {
+    font-family: "Roboto Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: 350;
+    font-style: normal;
+  }
+
+  .geist-mono {
+    font-family: "Geist Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  .dm-mono-light {
+    font-family: "DM Mono", monospace;
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  .dm-mono-regular {
+    font-family: "DM Mono", monospace;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .dm-mono-medium {
+    font-family: "DM Mono", monospace;
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  .red-hat-mono {
+    font-family: "Red Hat Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .inter {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+  }
+</style>

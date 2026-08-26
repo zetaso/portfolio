@@ -15,10 +15,6 @@ const { src, width, height, stroke, strokeWidth, thin } = Astro.props;
 <script>
   import rough from "roughjs";
 
-  const defaultColor = window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "#151515"
-    : "fafaf0";
-
   class RoughIcon extends HTMLElement {
     async connectedCallback() {
       if (this.dataset.rendered === "true") return;
@@ -26,7 +22,7 @@ const { src, width, height, stroke, strokeWidth, thin } = Astro.props;
 
       // props reading
       const svgUrl = this.dataset.src;
-      const stroke = this.dataset.stroke ?? defaultColor;
+      const stroke = this.dataset.stroke ?? "#151515";
       const strokeWidth = parseInt(this.dataset.strokeWidth!) ?? 4;
       const thin = this.dataset.thin ?? false;
 

@@ -1,57 +1,48 @@
 ---
-import Rough from "./Rough.astro";
-
-const dark = true;
+import Rough from "./react/Rough";
+import ThemeToggle from "./react/ThemeToggle";
 ---
-
-<script>
-  const themeToggleBtn = document.getElementById("theme-toggle");
-  const rootElement = document.documentElement; // Targets the <html> element
-
-  // 1. Fetch saved preference from storage
-  const savedTheme = localStorage.getItem("theme");
-
-  // 2. If a preference exists, apply it (otherwise the browser defaults to OS settings)
-  if (savedTheme) {
-    rootElement.setAttribute("data-theme", savedTheme);
-  }
-
-  themeToggleBtn.addEventListener("click", () => {
-    // 3. Determine current active state
-    let currentTheme = rootElement.getAttribute("data-theme");
-
-    // 4. Resolve explicit theme if currently letting the OS choose
-    if (!currentTheme) {
-      const systemIsDark = window.matchMedia(
-        "(prefers-color-scheme: dark)",
-      ).matches;
-      currentTheme = systemIsDark ? "dark" : "light";
-    }
-
-    // 5. Flip the state
-    const newTheme = currentTheme === "dark" ? "light" : "dark";
-
-    // 6. Update the DOM attribute and persistent storage
-    rootElement.setAttribute("data-theme", newTheme);
-    localStorage.setItem("theme", newTheme);
-  });
-</script>
 
 <div class="container">
   <div class="navbar">
     <a class="logo" href="#">
-      <!-- <img src="cetaceo_light.png" alt="cetaceo.dev logo" height="64px" /> -->
-      <!-- <img src="icon.svg" alt="cetaceo.dev logo" height="36px" /> -->
-      <Rough src="icon.svg" height={36} />
+      <Rough
+        client:load
+        src="icon.svg"
+        height={36}
+        stroke="var(--accent-color)"
+        strokeWidth={3}
+      />
       <p><strong>cetaceo</strong>.dev</p>
-      <div class="buttons google-sans-code">
+      <div class="buttons">
         <a href="#"><p>home</p></a>
         <a href="#about"><p>about</p></a>
-        <a href="#projects"><p>projects</p></a>
+        <a href="#experience"><p>experience</p></a>
+        <a href="#skills"><p>skills</p></a>
+        <a href="#portfolio"><p>portfolio</p></a>
         <a href="#contact"><p>contact</p></a>
-        <button id="theme-toggle">
-          {dark ? <Rough src="moon.svg" /> : <Rough src="sun.svg" />}
-        </button>
+        <ThemeToggle client:load>
+          <div class="show-in-light">
+            <Rough
+              client:load
+              src="sun.svg"
+              width={30}
+              height={30}
+              stroke="var(--accent-color)"
+              strokeWidth={3}
+            />
+          </div>
+          <div class="show-in-dark">
+            <Rough
+              client:load
+              src="moon.svg"
+              width={30}
+              height={30}
+              stroke="var(--accent-color)"
+              strokeWidth={3}
+            />
+          </div>
+        </ThemeToggle>
       </div>
     </a>
   </div>
@@ -78,7 +69,6 @@ const dark = true;
 
     p {
       margin: 0;
-      /* color: inherit; */
     }
 
     a {
@@ -103,7 +93,6 @@ const dark = true;
     }
 
     .buttons a {
-      /* color: #999; */
       display: flex;
       align-items: center;
       padding: 8px 12px;
@@ -115,7 +104,7 @@ const dark = true;
     }
 
     .buttons a:hover p {
-      font-weight: bold;
+      font-weight: 700;
     }
 
     .buttons a:hover p::after {

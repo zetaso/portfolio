@@ -1,106 +1,122 @@
 ---
-import Rough from "./Rough.astro";
-
-// import rough from "roughjs";
+import Rough from "./react/Rough";
 ---
 
-<!-- 
-<script define:vars={{ rough }}>
-  async function drawRoughSVG(svgUrl) {
-    // 1. Initialize Rough.js on our empty container
-    const container = document.getElementById("rough-container");
-    const rc = rough.svg(container);
-
-    // 2. Fetch the raw SVG text
-    const response = await fetch(svgUrl);
-    const svgText = await response.text();
-
-    // 3. Parse the text into a real DOM structure
-    const parser = new DOMParser();
-    const svgDoc = parser.parseFromString(svgText, "image/svg+xml");
-
-    // 4. Find all paths in the imported SVG
-    const paths = svgDoc.querySelectorAll("path");
-
-    // 5. Draw each path onto our target container
-    paths.forEach((path) => {
-      const pathData = path.getAttribute("d");
-
-      // Create the rough version of the path
-      const roughNode = rc.path(pathData, {
-        roughness: 1, // How sketchy it looks (default is 1)
-        bowing: 1, // Line bowing
-        stroke: "#151515", // Outline color
-        strokeWidth: 3,
-        // curveTightness: 10,
-        preserveVertices: true,
-        // disableMultiStroke: true,
-      });
-
-      // Append the generated sketchy path to the DOM
-      roughNode.setAttribute("stroke-linecap", "round");
-      roughNode.setAttribute("stroke-linejoin", "round");
-      container.appendChild(roughNode);
-    });
-  } --><!-- 
-  // Execute the function
-  // drawRoughSVG("whale.svg");
-</script> -->
-<section class="container">
-  <div class="column">
-    <h1 style="font-size: 48px;">hi! i'm <i>nicolas</i></h1>
-    <h1>a software engineer_</h1>
-    <p>
-      i design/develop/deploy <strong>web apps</strong>_<br />tailor <strong
-        >data analytics</strong
-      > dashboards for <i>anyone</i>_<br />create interactive <strong
-        >map data</strong
-      > visualisations_
-      <br />
-      <br />
-      and i <strong>love</strong> what i do!
-      <br />
-      check my <i>projects</i> right away_
-    </p>
-    <div class="buttons">
-      <button class="cta"><p>hire me</p></button>
-      <a href="https://github.com/zetaso" class="icon-container">
-        <Rough src="github.svg" width={36} strokeWidth={3} />
-      </a>
-      <a href="https://www.linkedin.com/in/zetaso/" class="icon-container">
-        <Rough src="linkedin.svg" width={36} strokeWidth={3} />
-      </a>
-      <a href="mailto:me@cetaceo.dev" class="icon-container">
-        <Rough src="mail.svg" width={36} strokeWidth={3} />
+<div id="home" class="container">
+  <div class="row">
+    <div class="column">
+      <h1>
+        hi! <i>nicolas</i> here<br />
+        a software engineer_
+      </h1>
+      <p>
+        i design, develop and deploy <strong class="grad">web apps</strong><br
+        />tailor <strong>data analytics</strong> dashboards for <i>anyone</i><br
+        />create interactive <strong>map data</strong> visualizations
+        <br />
+        <br />
+        and i <strong>love</strong> what i do!
+        <br />
+        check my <a href="#portfolio">projects</a> right away
+      </p>
+      <div class="buttons">
+        <button class="cta"><p>hire me</p></button>
+        <a href="https://github.com/zetaso" class="icon-container">
+          <Rough
+            client:load
+            src="file-text.svg"
+            width={30}
+            height={30}
+            stroke="var(--accent-color)"
+            strokeWidth={3}
+          />
+        </a>
+        <a href="https://github.com/zetaso" class="icon-container">
+          <Rough
+            client:load
+            src="github.svg"
+            width={30}
+            height={30}
+            stroke="var(--accent-color)"
+            strokeWidth={3}
+          />
+        </a>
+        <a href="https://www.linkedin.com/in/zetaso/" class="icon-container">
+          <Rough
+            client:load
+            src="linkedin.svg"
+            width={30}
+            height={30}
+            stroke="var(--accent-color)"
+            strokeWidth={3}
+          />
+        </a>
+        <!-- <a href="mailto:me@cetaceo.dev" class="icon-container">
+        <Rough
+          client:load
+          src="mail.svg"
+          width={30}
+          height={30}
+          stroke="var(--accent-color)"
+          strokeWidth={3}
+        />
       </a>
       <a href="tel:+569 4223 6603" class="icon-container">
-        <Rough src="phone.svg" width={36} strokeWidth={3} />
+        <Rough
+          client:load
+          src="phone.svg"
+          width={30}
+          height={30}
+          stroke="var(--accent-color)"
+          strokeWidth={3}
+        />
       </a>
       <a
         href="https://maps.app.goo.gl/qKxCXS9BqTpve8KaA"
         class="icon-container"
       >
-        <Rough src="pin.svg" width={36} strokeWidth={3} />
-      </a>
+        <Rough
+          client:load
+          src="pin.svg"
+          width={30}
+          height={30}
+          stroke="var(--accent-color)"
+          strokeWidth={3}
+        />
+      </a> -->
+      </div>
     </div>
-  </div>
-  <!-- <div class="hook">
+    <!-- <div class="hook">
     <Rough src="hook.svg" height={400} />
   </div> -->
-  <Rough src="whale.svg" width={400} />
-</section>
+    <Rough
+      client:load
+      src="whale.svg"
+      height={400}
+      stroke="var(--accent-color)"
+      strokeWidth={3}
+    />
+  </div>
+</div>
 
 <style>
   .container {
     height: 100vh;
+    max-width: 1000px;
     margin: auto;
 
+    /* outline: 1px dashed #aaa; */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .row {
+    width: 100%;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 24px;
-
-    /* outline: 1px dashed #aaa; */
+    justify-content: space-between;
   }
 
   .column {
@@ -145,50 +161,38 @@ import Rough from "./Rough.astro";
   .cta {
     padding: 0;
     border: none;
-    outline: 3px solid #151515;
+    outline: 3px solid var(--accent-color);
 
     height: 100%;
     padding: 0 12px;
     border-radius: 8px;
 
-    rotate: -2deg;
-
     background-color: transparent;
-    font-family: "Google Sans Code", monospace;
     font-size: 16px;
     cursor: pointer;
   }
   .cta p {
-    rotate: 2deg;
-  }
-
-  .cta:hover {
-    /* outline-offset: 3px; */
   }
 
   .cta:hover p {
-    font-weight: bold;
-    color: #151515;
+    /* font-weight: bold; */
+    color: var(--accent-color);
   }
 
   .icon-container {
     height: 100%;
 
-    outline: 3px solid #151515;
+    /* outline: 2px solid var(--accent-color); */
     border-radius: 8px;
-    rotate: -2deg;
 
     aspect-ratio: 1;
     width: auto;
 
     display: flex;
-  }
-
-  .icon-container:hover {
-    /* outline-offset: 3px; */
+    justify-content: center;
+    align-items: center;
   }
 
   .icon {
-    rotate: 2deg;
   }
 </style>
