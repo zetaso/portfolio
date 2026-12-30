@@ -2,6 +2,12 @@
 import { getAbsoluteLocaleUrl } from "astro:i18n";
 import { locales, stripLocale, toLocale } from "../i18n";
 
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "cetaceo.dev", description } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const path = stripLocale(Astro.url.pathname);
 ---
@@ -36,15 +42,8 @@ const path = stripLocale(Astro.url.pathname);
     }
 
     <meta name="generator" content={Astro.generator} />
-    <title>cetaceo.dev</title>
-
-    <!-- apply the saved theme on every page, before first paint -->
-    <script is:inline>
-      const savedTheme = localStorage.getItem("theme");
-      if (savedTheme === "light" || savedTheme === "dark") {
-        document.documentElement.setAttribute("data-theme", savedTheme);
-      }
-    </script>
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
   </head>
   <body class="inter">
     <slot />
@@ -53,47 +52,13 @@ const path = stripLocale(Astro.url.pathname);
 
 <style is:global>
   :root {
-    color-scheme: light dark;
+    color-scheme: only light;
 
-    --bg-color: light-dark(#fafaf0, #0f0f0f);
-    --bg-alt-color: light-dark(#f0f0e6, #171717);
-    --text-color: light-dark(#151515, #bbb);
-    --accent-color: light-dark(#0f0f0f, #fafaf0);
-    --icon-stroke: light-dark(#0f0f0f, #fafaf0);
-    --icon: light-dark("sun.svg", "moon.svg");
-  }
-
-  /* 2. Overwrite the engine's scheme when the user forces a choice */
-  :root[data-theme="light"] {
-    color-scheme: light;
-  }
-
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-  }
-
-  .show-in-dark {
-    display: none;
-  }
-  .show-in-light {
-    display: block;
-  }
-
-  :root[data-theme="dark"] .show-in-light {
-    display: none;
-  }
-  :root[data-theme="dark"] .show-in-dark {
-    display: block;
-  }
-
-  /* 3. When system is dark AND user hasn't forced light mode */
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .show-in-light {
-      display: none;
-    }
-    :root:not([data-theme="light"]) .show-in-dark {
-      display: block;
-    }
+    --bg-color: #fafaf0;
+    --bg-alt-color: #f0f0e6;
+    --text-color: #151515;
+    --accent-color: #0f0f0f;
+    --icon-stroke: #0f0f0f;
   }
 
   body {

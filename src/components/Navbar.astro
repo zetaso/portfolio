@@ -1,6 +1,5 @@
 ---
 import Rough from "./react/Rough";
-import ThemeToggle from "./react/ThemeToggle";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getDictionary, locales, stripLocale, toLocale } from "../i18n";
 
@@ -8,13 +7,17 @@ const locale = toLocale(Astro.currentLocale);
 const otherLocale = locales.find((l) => l !== locale)!;
 const t = getDictionary(locale);
 
+// outside the portfolio page, the sections are one page away
+const portfolio = getRelativeLocaleUrl(locale, "portfolio");
+const base = stripLocale(Astro.url.pathname) === "portfolio" ? "" : portfolio;
+
 const links = [
-  { href: "#", text: t.nav.home },
-  { href: "#about", text: t.nav.about },
-  { href: "#experience", text: t.nav.experience },
-  { href: "#skills", text: t.nav.skills },
-  { href: "#portfolio", text: t.nav.portfolio },
-  { href: "#contact", text: t.nav.contact },
+  { href: `${base}#`, text: t.nav.home },
+  { href: `${base}#about`, text: t.nav.about },
+  { href: `${base}#experience`, text: t.nav.experience },
+  { href: `${base}#skills`, text: t.nav.skills },
+  { href: `${base}#portfolio`, text: t.nav.portfolio },
+  { href: `${base}#contact`, text: t.nav.contact },
 ];
 
 // letter spacing (em) that makes each bold word as wide as its regular version
@@ -37,7 +40,7 @@ const tighten: Record<string, number> = {
 <div class="container">
   <div class="navbar">
     <div class="navbar-content">
-      <a class="logo" href="#">
+      <a class="logo" href={`${base}#`}>
         <Rough
           client:load
           src="/icon.svg"
@@ -66,38 +69,8 @@ const tighten: Record<string, number> = {
           hreflang={otherLocale}
           title={otherLocale === "es" ? "ver en español" : "view in english"}
         >
-          <Rough
-            client:load
-            src="/icons/language.svg"
-            width={30}
-            height={30}
-            stroke="var(--accent-color)"
-            strokeWidth={3}
-          />
           <span>{t.langLabel}</span>
         </a>
-        <ThemeToggle client:load>
-          <div class="show-in-light">
-            <Rough
-              client:load
-              src="/icons/sun.svg"
-              width={30}
-              height={30}
-              stroke="var(--accent-color)"
-              strokeWidth={3}
-            />
-          </div>
-          <div class="show-in-dark">
-            <Rough
-              client:load
-              src="/icons/moon.svg"
-              width={30}
-              height={30}
-              stroke="var(--accent-color)"
-              strokeWidth={3}
-            />
-          </div>
-        </ThemeToggle>
       </div>
     </div>
   </div>
@@ -125,6 +98,7 @@ const tighten: Record<string, number> = {
 
   .navbar {
     position: fixed;
+    z-index: 10; /* above the project cards */
 
     width: 100%;
 
@@ -198,7 +172,6 @@ const tighten: Record<string, number> = {
   }
 
   .buttons .lang {
-    gap: 6px;
     padding: 0;
     font-size: 18px;
   }

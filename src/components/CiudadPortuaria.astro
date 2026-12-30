@@ -1,0 +1,412 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import PortCityIslands from "./PortCityIslands.astro";
+import Rough from "./react/Rough";
+import { getDictionary, toLocale } from "../i18n";
+
+const locale = toLocale(Astro.currentLocale);
+const t = getDictionary(locale).ciudadPortuaria;
+
+// same order as `seenIn.items` in src/i18n
+const urls = [
+  "https://www.puertotalcahuano.cl/documentos/memorias/memoria-integrada-2025.pdf",
+  "https://citylabbiobio.cl/ciudad-portuaria-talcahuano/",
+  "https://www.puertotalcahuano.cl/plataforma-digital-ciudad-portuaria-se-expuso-en-summit-cities-in-transition/",
+  "https://portalportuario.cl/city-lab-bio-bio-y-puertos-talcahuano-lanzan-plataforma-digital-para-desarrollo-de-interfaz-urbano-portuaria/",
+  "https://www.media.mit.edu/events/co-creating-sustainable-cities-a-dynamic-participatory-workshop-for-talcahuano/",
+];
+
+// photos wait for permission: they only show on the dev server, and git ignores
+// their folder. to publish them, move them out of photos-preview, update the
+// paths and remove this
+const showPhotos = import.meta.env.DEV;
+
+// center of each label over public/doodles/ciudad-portuaria.svg (900 x 430)
+const labels = [
+  { x: 120, y: 95, text: t.sketch.frontend },
+  { x: 430, y: 95, text: t.sketch.backend },
+  { x: 760, y: 95, text: t.sketch.gateway },
+  { x: 290, y: 354, text: t.sketch.database },
+  { x: 700, y: 408, text: t.sketch.containers },
+  { x: 455, y: 392, text: t.sketch.results },
+];
+---
+
+<div class="page">
+  <PortCityIslands />
+  <article>
+    <a
+      class="back"
+      href={`${getRelativeLocaleUrl(locale, "portfolio")}#portfolio`}
+    >
+      <Rough
+        client:load
+        src="/icons/arrow-left.svg"
+        width={24}
+        height={24}
+        stroke="var(--accent-color)"
+        strokeWidth={2}
+      />
+      <span>{t.back}</span>
+    </a>
+    <h1>{t.title}</h1>
+    <p>{t.intro}</p>
+
+    {showPhotos && (
+      <figure class="window">
+        <div class="framed">
+          <img src="/photos-preview/interface.webp" alt={t.photos.interface} />
+          <Rough
+            client:load
+            src="/doodles/window.svg"
+            width={700}
+            stroke="var(--accent-color)"
+            strokeWidth={3}
+          />
+        </div>
+        <figcaption>{t.photos.interface}</figcaption>
+      </figure>
+    )}
+
+    <section>
+      <div>
+        <h2>{t.problem.title}</h2>
+        <p>{t.problem.text}</p>
+      </div>
+      <div class="doodle" aria-hidden="true">
+        <Rough
+          client:load
+          src="/doodles/problem.svg"
+          width={300}
+          stroke="var(--accent-color)"
+          strokeWidth={3}
+        />
+      </div>
+    </section>
+
+    <section>
+      <div>
+        <h2>{t.proposal.title}</h2>
+        <p>{t.proposal.text}</p>
+        <ul>
+          {t.proposal.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="doodle" aria-hidden="true">
+        <Rough
+          client:load
+          src="/doodles/proposal.svg"
+          width={300}
+          stroke="var(--accent-color)"
+          strokeWidth={3}
+        />
+      </div>
+    </section>
+
+    <section>
+      <div>
+        <h2>{t.work.title}</h2>
+        <ul>
+          {t.work.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="doodle" aria-hidden="true">
+        <Rough
+          client:load
+          src="/doodles/work.svg"
+          width={300}
+          stroke="var(--accent-color)"
+          strokeWidth={3}
+        />
+      </div>
+    </section>
+
+    <h2>{t.sketch.title}</h2>
+    <p>{t.sketch.text}</p>
+    <div class="scroll" tabindex="0" role="img" aria-label={t.sketch.text}>
+      <div class="sketch">
+        <Rough
+          client:load
+          src="/doodles/ciudad-portuaria.svg"
+          width={800}
+          stroke="var(--accent-color)"
+          strokeWidth={2.5}
+        />
+        {labels.map(({ x, y, text }) => (
+          <span style={`left: ${(x / 900) * 100}%; top: ${(y / 430) * 100}%`}>
+            {text}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <section>
+      <div>
+        <h2>{t.indicators.title}</h2>
+        <p>{t.indicators.items.join(", ")}</p>
+      </div>
+      <div class="doodle" aria-hidden="true">
+        <Rough
+          client:load
+          src="/doodles/measures.svg"
+          width={300}
+          stroke="var(--accent-color)"
+          strokeWidth={3}
+        />
+      </div>
+    </section>
+
+    {showPhotos && (
+      <section class="launch">
+        <div>
+          <h2>{t.launch.title}</h2>
+          <p>{t.launch.text}</p>
+        </div>
+        <figure class="doodle">
+          <div class="framed">
+            <img src="/photos-preview/launch-team.webp" alt={t.photos.team} />
+            <Rough
+              client:load
+              src="/doodles/frame.svg"
+              width={460}
+              stroke="var(--accent-color)"
+              strokeWidth={3}
+            />
+          </div>
+          <figcaption>{t.photos.team}</figcaption>
+        </figure>
+      </section>
+    )}
+
+    <section>
+      <div>
+        <h2>{t.seenIn.title}</h2>
+        <ul>
+          {t.seenIn.items.map(({ source, text }, i) => (
+            <li>
+              <a href={urls[i]} target="_blank" rel="noopener">
+                {source}
+              </a>
+              : {text}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="doodle" aria-hidden="true">
+        <Rough
+          client:load
+          src="/doodles/seen-in.svg"
+          width={300}
+          stroke="var(--accent-color)"
+          strokeWidth={3}
+        />
+      </div>
+    </section>
+  </article>
+</div>
+
+<style>
+  .page {
+    position: relative;
+    z-index: 0;
+  }
+
+  article {
+    max-width: 848px;
+    margin: 0 auto;
+    padding: 130px 24px 20vh;
+  }
+
+  .back {
+    width: max-content;
+    font-size: 16px;
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  h1 {
+    margin: 24px 0 8px;
+  }
+
+  h2 {
+    margin: 56px 0 8px;
+  }
+
+  /* text with a big doodle beside it, in zigzag: right, left, right...
+     (above the text on phones) */
+  section {
+    margin-top: 72px;
+
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    align-items: center;
+    gap: 48px;
+  }
+
+  section:nth-of-type(even) {
+    grid-template-columns: 300px 1fr;
+  }
+
+  section:nth-of-type(even) .doodle {
+    order: -1;
+  }
+
+  .doodle :global(svg) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  section h2 {
+    margin-top: 0;
+  }
+
+  @media (max-width: 700px) {
+    section,
+    section:nth-of-type(even) {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .doodle {
+      order: -1;
+      width: 220px;
+      margin: 0 auto;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+
+  p,
+  li {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  li + li {
+    margin-top: 8px;
+  }
+
+  p + ul {
+    margin-top: 12px;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    margin-top: 12px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  /* an image with a hand-drawn frame over it (see the numbers in each svg) */
+  .framed {
+    position: relative;
+  }
+
+  .framed img {
+    position: absolute;
+    object-fit: cover;
+  }
+
+  .framed :global(svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .window {
+    max-width: 700px;
+    margin: 56px auto 0;
+  }
+
+  .window .framed {
+    aspect-ratio: 700 / 530;
+  }
+
+  .window img {
+    left: 2%;
+    top: 9.4%;
+    width: 96%;
+    height: 88%;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .launch .framed {
+    aspect-ratio: 460 / 280;
+  }
+
+  .launch img {
+    left: 5.2%;
+    top: 8.6%;
+    width: 89.6%;
+    height: 82.8%;
+    filter: grayscale(1);
+    transition: filter 0.3s;
+  }
+
+  .framed:hover img {
+    filter: none;
+  }
+
+  @media (min-width: 701px) {
+    section.launch:nth-of-type(even) {
+      grid-template-columns: 440px 1fr;
+    }
+
+    section.launch:nth-of-type(odd) {
+      grid-template-columns: 1fr 440px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .launch .doodle {
+      width: 100%;
+    }
+  }
+
+  /* on phones the sketch keeps a readable size and scrolls sideways */
+  .scroll {
+    margin-top: 24px;
+    overflow-x: auto;
+  }
+
+  .sketch {
+    position: relative;
+    min-width: 640px;
+    aspect-ratio: 900 / 430;
+    container-type: inline-size;
+  }
+
+  .sketch :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .sketch span {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    font-size: 2.2cqw;
+    line-height: 1.25;
+    text-align: center;
+    white-space: pre-line;
+    color: var(--accent-color);
+  }
+</style>

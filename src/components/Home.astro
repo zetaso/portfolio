@@ -117,6 +117,22 @@ const t = getDictionary(Astro.currentLocale).home;
     justify-content: space-between;
   }
 
+  /* the title always keeps its two lines: if it needs more room than the
+     1000px of the container, the row grows evenly to both sides */
+  @media (min-width: 700px) {
+    .row {
+      width: max-content;
+      min-width: min(100%, 1000px);
+      max-width: calc(100vw - 48px);
+      flex-shrink: 0;
+      gap: 40px;
+    }
+
+    h1 {
+      white-space: nowrap;
+    }
+  }
+
   .column {
     display: flex;
     flex-direction: column;

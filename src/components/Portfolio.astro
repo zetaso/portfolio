@@ -1,27 +1,185 @@
 ---
-import { getDictionary } from "../i18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Rough from "./react/Rough";
+import { getDictionary, toLocale } from "../i18n";
 
-const t = getDictionary(Astro.currentLocale).portfolio;
+const locale = toLocale(Astro.currentLocale);
+const t = getDictionary(locale).portfolio;
+
+// texts are in src/i18n. add `url` to make the whole card open it
+const projects: {
+  id: keyof typeof t.projects;
+  image: string;
+  tech: string[];
+  url?: string;
+  featured?: boolean; // full width
+}[] = [
+  {
+    id: "port",
+    image: "/icons/ship.svg",
+    tech: ["react", "django", "postgis", "docker"],
+    url: getRelativeLocaleUrl(locale, "projects/ciudad-portuaria"),
+    featured: true,
+  },
+  {
+    id: "mobility",
+    image: "/icons/map-route.svg",
+    tech: ["python", "django", "websockets", "react", "vue", "aws"],
+  },
+  {
+    id: "telescope",
+    image: "/icons/telescope.svg",
+    tech: ["unity", "c#", "node.js", "mongodb"],
+  },
+  {
+    id: "site",
+    image: "/whale.svg",
+    tech: ["astro", "react", "typescript", "rough.js"],
+  },
+];
 ---
 
 <div id="portfolio" class="container">
-  <div class="row column">
-    <h1>{t.title}</h1>
+  <h1>{t.title}</h1>
+  <div class="projects">
+    {
+      projects.map(({ id, image, tech, url, featured }) => (
+        <article class:list={["project", { featured, link: url }]}>
+          <div class="image">
+            <Rough
+              client:load
+              src={image}
+              height={110}
+              stroke="var(--accent-color)"
+              strokeWidth={3}
+            />
+          </div>
+          <div class="text">
+            <h2>{url ? <a href={url}>{t.projects[id].name}</a> : t.projects[id].name}</h2>
+            <p>{t.projects[id].text}</p>
+            <p class="tech">{tech.join(" · ")}</p>
+            {url && <p class="more" aria-hidden="true">{t.more}</p>}
+          </div>
+        </article>
+      ))
+    }
   </div>
 </div>
 
 <style>
   .container {
-    /* min-height: 80vh; */
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto 30vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    scroll-margin-top: 10vh;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 24px;
+  }
+
+  .project {
+    padding: 24px;
+    background-color: var(--bg-alt-color);
+    border-radius: 24px;
+    outline: 1px solid transparent;
+    outline-offset: 6px;
+    transition: outline-color 0.15s;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .text {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .featured {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 850px) {
+    .projects {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .featured {
+      flex-direction: row;
+      gap: 24px;
+    }
+
+    .featured .image {
+      flex: 1;
+      height: auto;
+      min-height: 220px;
+    }
+  }
+
+  /* the name's link covers the whole card */
+  .link {
+    position: relative;
+  }
+
+  .link h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .link h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+  }
+
+  .project:hover,
+  .project:focus-within {
+    outline-color: var(--accent-color);
+  }
+
+  .project .more {
+    font-weight: 700;
+    color: var(--accent-color);
+  }
+
+  .link:hover .more {
+    text-decoration: underline;
+  }
+
+  .image {
+    height: 170px;
+    background-color: var(--bg-color);
+    border-radius: 16px;
 
     display: flex;
     align-items: center;
     justify-content: center;
+  }
 
-    scroll-margin-top: 30vh;
+  h2 {
+    margin: 0;
+  }
 
-    /* outline: 1px dashed #aaa; */
+  .project p {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .project .tech {
+    margin-top: auto;
+    padding-top: 8px;
+    font-weight: 400;
+    color: var(--accent-color);
   }
 </style>

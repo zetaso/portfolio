@@ -1,9 +1,12 @@
 ---
 import Navbar from "../components/Navbar.astro";
 import Base from "./Base.astro";
+import type { ComponentProps } from "astro/types";
+
+type Props = ComponentProps<typeof Base>;
 ---
 
-<Base>
+<Base {...Astro.props}>
   <Navbar />
   <slot />
 </Base>

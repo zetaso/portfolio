@@ -11,7 +11,7 @@ const es: Dictionary = {
     contact: "contacto",
   },
   home: {
-    title: "¡hola! soy <i>nicolas</i><br />desarrollor de software_",
+    title: "¡hola! soy <i>nicolas</i><br />ingeniero de software_",
     intro: `
       diseño, desarrollo y despliego <strong>aplicaciones web</strong><br />
       creo dashboards de <strong>análisis de datos</strong> para <i>cualquiera</i><br />
@@ -92,11 +92,95 @@ const es: Dictionary = {
     libraries: "bibliotecas",
     tools: "herramientas",
   },
-  portfolio: { title: "portafolio_" },
+  portfolio: {
+    title: "portafolio_",
+    more: "ver más_",
+    projects: {
+      port: {
+        name: "ciudad portuaria",
+        text: "una plataforma que simula cómo afectarían los proyectos urbanos a talcahuano y sus puertos. diseñé la arquitectura del backend, la base de datos y las apis, y creé sus indicadores de ciencia de datos. funciona de forma local, así que no hay demo pública.",
+      },
+      mobility: {
+        name: "datos de ciudad en tiempo real",
+        text: "servicios que recolectan datos en vivo de transporte, tráfico y satélite, y plataformas interactivas para explorar datos en tiempo real, presentadas en demos en vivo",
+      },
+      telescope: {
+        name: "simulador de telescopio",
+        text: "un simulador que sincroniza el cielo nocturno con datos astronómicos. lideré la programación: lógica de simulación, interfaces y backend",
+      },
+      site: {
+        name: "cetaceo.dev",
+        text: "¡este mismo sitio! sus dibujos se redibujan ocho veces por segundo para verse vivos, en inglés y español",
+      },
+    },
+  },
+  ciudadPortuaria: {
+    back: "volver",
+    title: "ciudad portuaria_",
+    intro:
+      "una plataforma que simula cómo afectarían los proyectos urbanos a la ciudad de talcahuano y a sus dos puertos, antes de ser construidos.",
+    problem: {
+      title: "el problema",
+      text: "en talcahuano, lo que pasa en los puertos afecta directamente a la ciudad, y al revés. planificar esa convivencia, desde la conectividad hasta el entorno urbano, exige coordinar al puerto, a los organismos públicos y a los vecinos, y es difícil hacerlo cuando nadie puede ver todavía el impacto de cada proyecto. el puerto necesitaba una herramienta que lo mostrara con datos y abriera un espacio de diálogo con la comunidad.",
+    },
+    proposal: {
+      title: "la propuesta",
+      text: "ciudad portuaria: una plataforma para ver los proyectos en el mapa y probar su impacto antes de construirlos.",
+      items: [
+        "los proyectos que se pueden georreferenciar aparecen en el mapa, y cada uno se prende o apaga por separado",
+        "los indicadores están pensados para que los proyectos los afecten: uno que agrega paraderos, por ejemplo, cambia la proximidad a paraderos",
+        "los resultados se muestran principalmente en una grilla de hexágonos, con el % de mejora en cada celda",
+        "los gráficos resumen el área de estudio seleccionada: un paradero nuevo casi no se nota en la ciudad completa, pero en su barrio puede ser un gran cambio",
+      ],
+    },
+    work: {
+      title: "qué hice",
+      items: [
+        "diseñé la arquitectura, el modelo de datos y las apis rest de modo que cada endpoint entrega los datos ya filtrados por usuario, proyecto y escenario, listos para que el frontend en react los muestre",
+        "construí los servicios con docker: un gateway crea un contenedor de cálculo por indicador, cada uno trabaja por su cuenta e informa su resultado al backend",
+        "modelé versiones de los datos por usuario, proyecto y escenario en postgresql/postgis. la geometría de la ciudad se almacena sin duplicado, y sólo se guardan sus cambios",
+        "implementé cuentas de usuario, autenticación jwt, roles, hash de contraseñas y validación de datos",
+      ],
+    },
+    sketch: {
+      title: "cómo funciona",
+      text: "el frontend pide un indicador, el gateway levanta un contenedor solo para él, y el resultado vuelve al backend cuando está listo.",
+      frontend: "mapa\n(react + deck.gl)",
+      backend: "backend\n(django)",
+      gateway: "gateway\n(docker client)",
+      database: "postgresql\n(postgis)",
+      containers: "un contenedor por indicador",
+      results: "indicador\nresultante",
+    },
+    indicators: {
+      title: "qué mide",
+      items: [
+        "proximidad a paraderos, diversidad de uso de suelo, calidad del espacio público, tiempos de viaje, velocidad en la ruta, retardo por atascos y longitud de atascos",
+      ],
+    },
+    launch: {
+      title: "el lanzamiento",
+      text: "el puerto y city lab la presentaron en mayo de 2025, junto a autoridades regionales y locales y dirigentes vecinales.",
+    },
+    photos: {
+      interface: "la plataforma, imagen de city lab biobío",
+      team: "foto: corporación ciudades",
+    },
+    seenIn: {
+      title: "visto en",
+      items: [
+        { source: "puertos de talcahuano, memoria 2025", text: "quinto hito del año (página 12)" },
+        { source: "city lab biobío", text: "la página del proyecto" },
+        { source: "summit cities in transition, 2025", text: "presentada ante más de 250 personas en el encuentro anual de los laboratorios de ciudad del mit" },
+        { source: "portalportuario", text: "el lanzamiento, en mayo de 2025" },
+        { source: "mit media lab", text: "el taller con la comunidad que le dio inicio (en inglés)" },
+      ],
+    },
+  },
   contact: {
     title: "contacto_",
     firstName: "nombre",
-    lastName: "apellido",
+    lastName: "apellidos",
     email: "correo electrónico",
     phone: "teléfono",
     message: "escribe tu mensaje aquí",

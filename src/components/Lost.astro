@@ -45,17 +45,6 @@ const t = getDictionary(locale).lost;
     zoom: 0.25;
   }
 
-  /* the doodles are black pngs, so flip them to white in dark mode */
-  :global(:root[data-theme="dark"]) img {
-    filter: invert(1);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) img {
-      filter: invert(1);
-    }
-  }
-
   .fish {
   }
 

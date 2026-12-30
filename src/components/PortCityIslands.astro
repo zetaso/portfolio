@@ -1,0 +1,209 @@
+---
+// abstract rounded shapes that grow from the sides of the page, as a background
+// for white and yellow figures of a port city (only in wide windows, never
+// behind the text). the figures are plain here; the script below redraws them
+
+const navy = "#2f4c99";
+const sky = "#5fa5db";
+const yellow = "#e3e62b";
+const white = "#ffffff";
+
+type Shape = [color: string, d: string];
+
+/** backgrounds, flat against the left side; mirrored for the right one */
+const blobs = [
+  "M0 -40 C90 -62 210 -50 290 10 C370 70 412 150 394 240 C378 325 330 362 270 400 C190 450 90 420 0 445 Z",
+  "M0 -18 C120 -58 250 -34 330 40 C404 110 402 210 386 280 C366 368 275 384 200 415 C130 444 60 442 0 418 Z",
+  "M0 -45 C80 -28 160 -52 250 -20 C350 16 400 100 397 200 C393 310 352 350 280 380 C200 414 110 456 0 430 Z",
+];
+
+const circle = (x: number, y: number, r: number) => {
+  const k = r * 0.55;
+  return `M${x - r} ${y} C${x - r} ${y - k} ${x - k} ${y - r} ${x} ${y - r} C${x + k} ${y - r} ${x + r} ${y - k} ${x + r} ${y} C${x + r} ${y + k} ${x + k} ${y + r} ${x} ${y + r} C${x - k} ${y + r} ${x - r} ${y + k} ${x - r} ${y} Z`;
+};
+
+/** someone about 80 tall, with their feet at x, y */
+function person(x: number, y: number, pose: "stand" | "walk" | "wave", s = 1) {
+  const p = (dx: number, dy: number) => `${x + dx * s} ${y + dy * s}`;
+  const legs =
+    pose === "walk"
+      ? `M${p(-4, -30)} L${p(-13, 0)} M${p(4, -30)} L${p(14, -1)}`
+      : `M${p(-6, -30)} L${p(-7, 0)} M${p(6, -30)} L${p(7, 0)}`;
+  const arm = pose === "wave" ? p(21, -76) : p(17, -34);
+  return `${circle(x, y - 71 * s, 9 * s)} M${p(-9, -56)} Q${p(0, -62)} ${p(9, -56)} L${p(11, -30)} L${p(-11, -30)} Z ${legs} M${p(-9, -55)} L${p(-17, -34)} M${p(9, -55)} L${arm}`;
+}
+
+const tree = (x: number, y: number) =>
+  `M${x} ${y} V${y - 85} M${x} ${y - 38} C${x - 25} ${y - 46} ${x - 22} ${y - 108} ${x} ${y - 124} C${x + 22} ${y - 108} ${x + 25} ${y - 46} ${x} ${y - 38} Z`;
+
+const islands: {
+  side: "left" | "right";
+  top: number; // % of the page
+  tone: string;
+  shapes: Shape[];
+}[] = [
+  {
+    side: "left",
+    top: 5,
+    tone: navy,
+    shapes: [
+      [white, "M0 290 H335"],
+      [yellow, "M95 290 V165 H150 M150 290 V100 L215 88 V290"],
+      [yellow, "M108 192 H136 M108 220 H136 M108 248 H136"],
+      [yellow, "M168 130 H198 M168 162 H198 M168 194 H198 M168 226 H198"],
+      [white, tree(256, 290)],
+      [white, person(305, 290, "walk")],
+    ],
+  },
+  {
+    side: "right",
+    top: 14,
+    tone: sky,
+    shapes: [
+      [white, "M70 290 H400"],
+      [yellow, "M110 290 V140 M165 290 V140 M110 290 L165 215 L110 140"],
+      [yellow, "M80 140 H305 M138 140 V85 L80 140 M138 85 L305 140"],
+      [white, "M268 140 V175 M240 175 H296 V207 H240 Z M259 175 V207 M277 175 V207"],
+      [white, "M252 290 V256 H318 V290 M274 256 V290 M296 256 V290"],
+      [white, person(210, 290, "wave")],
+    ],
+  },
+  {
+    side: "left",
+    top: 38,
+    tone: sky,
+    shapes: [
+      [yellow, "M125 172 V105 H180 V172 M140 126 H165 M140 148 H165 M180 130 H230 V172 M195 150 H215"],
+      [white, "M105 175 H238 Q254 175 257 190 L267 232 V275 H88 V190 Q88 175 105 175 Z M88 230 H267 M146 175 V230 M202 175 V230"],
+      [white, `${circle(128, 277, 16)} ${circle(226, 277, 16)} M0 294 H340`],
+      [white, "M292 294 V150 M278 122 H307 V150 H278 Z"],
+      [white, person(326, 294, "stand")],
+    ],
+  },
+  {
+    side: "right",
+    top: 47,
+    tone: navy,
+    shapes: [
+      [white, "M50 148 L400 90 M200 123 V148"],
+      [yellow, "M155 148 H245 Q260 148 260 163 V211 Q260 227 243 227 H157 Q140 227 140 211 V163 Q140 148 155 148 Z M140 197 H260 M180 148 V197 M220 148 V197"],
+      [white, "M70 305 L122 256 L168 305 M236 305 L284 250 L334 305"],
+      [white, person(202, 325, "wave")],
+    ],
+  },
+  {
+    side: "left",
+    top: 71,
+    tone: navy,
+    shapes: [
+      [white, "M0 290 H345"],
+      [white, tree(80, 290)],
+      [yellow, "M118 290 V210 M210 290 V210 M108 219 L164 165 L220 219 M150 290 V245 H178 V290"],
+      [white, person(255, 290, "walk")],
+      [white, "M292 290 V272 H318 V290 M318 272 L323 258 L334 263 M292 272 L285 261 M272 256 L319 268"],
+    ],
+  },
+  {
+    side: "right",
+    top: 79,
+    tone: sky,
+    shapes: [
+      [white, "M80 235 H320 L292 285 H112 Z M105 235 V180 H150 V235 M117 180 V152 H136 V180"],
+      [yellow, "M150 205 H204 V235 M204 205 H258 V235 M177 205 V175 H231 V205"],
+      [white, person(286, 235, "wave", 0.75)],
+      [white, "M72 306 Q92 294 112 306 T152 306 T192 306 T232 306 T272 306 T312 306"],
+      [white, "M190 120 Q200 108 210 120 Q220 108 230 120"],
+    ],
+  },
+];
+---
+
+<div class="islands" aria-hidden="true">
+  {islands.map(({ side, top, tone, shapes }, i) => (
+    <svg class={side} style={`top: ${top}%`} viewBox="0 -60 400 520">
+      <path
+        d={blobs[i % blobs.length]}
+        fill={tone}
+        transform={side === "right" ? "translate(400 0) scale(-1 1)" : undefined}
+      />
+      {shapes.map(([color, d]) => (
+        <path class="line" d={d} stroke={color} />
+      ))}
+    </svg>
+  ))}
+</div>
+
+<script>
+  import rough from "roughjs";
+
+  const generator = rough.generator();
+  // same effect as Rough.jsx, in the drawing's units so it scales with it
+  const options = { roughness: 0.8, bowing: 0.4, preserveVertices: true };
+
+  // only the shapes on screen are redrawn
+  const visible = new Set<Element>();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) =>
+      isIntersecting ? visible.add(target) : visible.delete(target),
+    );
+  });
+
+  const lines = new Map(
+    [...document.querySelectorAll(".islands svg")].map((svg) => {
+      observer.observe(svg);
+      const paths = [...svg.querySelectorAll(".line")];
+      return [
+        svg,
+        paths.map((path) => ({ path, plain: path.getAttribute("d")! })),
+      ];
+    }),
+  );
+
+  // 8 frames per second, like every other drawing
+  setInterval(() => {
+    visible.forEach((svg) =>
+      lines.get(svg)!.forEach(({ path, plain }) => {
+        const drawn = generator.toPaths(generator.path(plain, options));
+        path.setAttribute("d", drawn.map(({ d }) => d).join(" "));
+      }),
+    );
+  }, 125);
+</script>
+
+<style>
+  .islands {
+    display: none;
+  }
+
+  /* 848px is the text's width: the shapes use 80% of what's left */
+  @media (min-width: 1200px) {
+    .islands {
+      --free: calc((100vw - 848px) / 2);
+      --size: min(calc(var(--free) * 0.8), 560px);
+
+      display: block;
+    }
+
+    svg {
+      position: absolute;
+      width: var(--size);
+      height: auto;
+    }
+
+    .left {
+      left: 0;
+    }
+
+    .right {
+      right: 0;
+    }
+  }
+
+  .line {
+    fill: none;
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke; /* same at any size */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

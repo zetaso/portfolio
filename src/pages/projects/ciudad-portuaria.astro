@@ -1,0 +1,11 @@
+---
+import CiudadPortuaria from "../../components/CiudadPortuaria.astro";
+import NavbarLayout from "../../layouts/NavbarLayout.astro";
+import { getDictionary } from "../../i18n";
+
+const t = getDictionary(Astro.currentLocale).ciudadPortuaria;
+---
+
+<NavbarLayout title="ciudad portuaria - cetaceo.dev" description={t.intro}>
+  <CiudadPortuaria />
+</NavbarLayout>
