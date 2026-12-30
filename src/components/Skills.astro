@@ -1,6 +1,83 @@
+---
+import Rough from "./Rough.astro";
+import { getDictionary } from "../i18n";
+
+const t = getDictionary(Astro.currentLocale).skills;
+
+// icon = file name in public/icons, name = label below it
+const groups = [
+  {
+    title: t.languages,
+    items: [
+      { icon: "brand-html5", name: "HTML5" },
+      { icon: "brand-css3", name: "CSS3" },
+      { icon: "brand-python", name: "Python" },
+      { icon: "brand-javascript", name: "JavaScript" },
+      { icon: "brand-typescript", name: "TypeScript" },
+      { icon: "letter-c", name: "C" },
+      { icon: "brand-cpp", name: "C++" },
+      { icon: "brand-c-sharp", name: "C#" },
+      { icon: "sql", name: "SQL" },
+    ],
+  },
+  {
+    title: t.frameworks,
+    items: [
+      { icon: "brand-react", name: "React" },
+      { icon: "brand-vue", name: "Vue" },
+      { icon: "brand-django", name: "Django" },
+      { icon: "brand-astro", name: "Astro" },
+    ],
+  },
+  {
+    title: t.libraries,
+    items: [
+      { icon: "bolt", name: "FastAPI" },
+      { icon: "brand-tailwind", name: "Tailwind CSS" },
+      { icon: "brand-pandas", name: "pandas" },
+      { icon: "brand-geopandas", name: "GeoPandas" },
+    ],
+  },
+  {
+    title: t.tools,
+    items: [
+      { icon: "brand-docker", name: "Docker" },
+      { icon: "brand-postgresql", name: "PostgreSQL" },
+      { icon: "brand-mongodb", name: "MongoDB" },
+      { icon: "brand-nodejs", name: "Node.js" },
+      { icon: "brand-unity", name: "Unity" },
+      { icon: "brand-git", name: "Git" },
+      { icon: "brand-github", name: "GitHub" },
+      { icon: "brand-linux", name: "Linux" },
+    ],
+  },
+];
+---
+
 <div id="skills" class="container">
   <div class="row column">
-    <h1>skills_</h1>
+    <h1>{t.title}</h1>
+    {
+      groups.map(({ title, items }) => (
+        <>
+          <p>{title}</p>
+          <div class="icon-list">
+            {items.map(({ icon, name }) => (
+              <div class="skill">
+                <Rough
+                  src={`/icons/${icon}.svg`}
+                  width={64}
+                  height={64}
+                  stroke="var(--accent-color)"
+                  strokeWidth={1}
+                />
+                <p class="label">{name}</p>
+              </div>
+            ))}
+          </div>
+        </>
+      ))
+    }
   </div>
 </div>
 
@@ -17,5 +94,35 @@
     scroll-margin-top: 30vh;
 
     /* outline: 1px dashed #aaa; */
+  }
+
+  .icon-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 8px;
+  }
+
+  .skill {
+    width: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .label {
+    margin: 0;
+    font-size: 16px;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+
+  /* a bit thicker than the normal width (1). global because the paths are drawn by Rough */
+  .skill:hover :global(path) {
+    stroke-width: 1.5;
+  }
+
+  .container h1 {
+    text-align: center;
   }
 </style>

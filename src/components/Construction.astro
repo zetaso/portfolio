@@ -1,13 +1,16 @@
 ---
-import Rough from "./Rough.astro";
+import Rough from "./react/Rough";
+import { getDictionary } from "../i18n";
+
+const t = getDictionary(Astro.currentLocale);
 ---
 
 <div class="container">
-  <p>under construction</p>
+  <p>{t.construction}</p>
   <div class="figures">
-    <Rough src="dolphin.svg" />
+    <Rough client:load src="/dolphin.svg" stroke="var(--accent-color)" strokeWidth={3} />
     <div class="cone">
-      <Rough src="cone.svg" />
+      <Rough client:load src="/cone.svg" stroke="var(--accent-color)" strokeWidth={3} />
     </div>
   </div>
 </div>

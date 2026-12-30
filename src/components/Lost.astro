@@ -1,9 +1,21 @@
-<div class="container">
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getDictionary, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale).lost;
+---
+
+<div class="container" lang={locale} data-locale={locale}>
   <div class="text-container">
-    <p>i better go <a href="/">home</a></p>
-    <img src="/fish.png" alt="fish doodle" class="fish" />
+    <p>{t.before} <a href={getRelativeLocaleUrl(locale)}>{t.link}</a></p>
+    <img src="/fish.png" alt={t.fish} class="fish" />
   </div>
-  <img src="/shark.png" alt="shark doodle" class="shark" />
+  <img src="/shark.png" alt={t.shark} class="shark" />
 </div>
 
 <style>
@@ -31,6 +43,17 @@
 
   img {
     zoom: 0.25;
+  }
+
+  /* the doodles are black pngs, so flip them to white in dark mode */
+  :global(:root[data-theme="dark"]) img {
+    filter: invert(1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) img {
+      filter: invert(1);
+    }
   }
 
   .fish {

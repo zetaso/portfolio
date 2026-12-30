@@ -1,6 +1,12 @@
+---
+import { getDictionary } from "../i18n";
+
+const t = getDictionary(Astro.currentLocale).portfolio;
+---
+
 <div id="portfolio" class="container">
   <div class="row column">
-    <h1>portfolio_</h1>
+    <h1>{t.title}</h1>
   </div>
 </div>
 

@@ -1,8 +1,16 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getDictionary, toLocale } from "../i18n";
+
+const locale = toLocale(Astro.currentLocale);
+const t = getDictionary(locale);
+---
+
 <div class="container">
-  <p>page not found, <a href="/">go home</a></p>
+  <p>{t.notFound.before} <a href={getRelativeLocaleUrl(locale)}>{t.notFound.link}</a></p>
   <div class="figures">
-    <img src="/fish.png" alt="fish doodle" class="fish" />
-    <img src="/shark.png" alt="shark doodle" class="shark" />
+    <img src="/fish.png" alt={t.lost.fish} class="fish" />
+    <img src="/shark.png" alt={t.lost.shark} class="shark" />
   </div>
 </div>
 

@@ -3,5 +3,16 @@ import Base from "./Base.astro";
 ---
 
 <Base>
-  <slot />
+  <main>
+    <slot />
+  </main>
 </Base>
+
+<style>
+  main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+</style>

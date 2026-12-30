@@ -1,56 +1,42 @@
+---
+import { getDictionary } from "../i18n";
+
+const t = getDictionary(Astro.currentLocale).experience;
+---
+
 <div id="experience" class="container">
   <div class="column">
-    <h1>experience_</h1>
-    <div class="grid">
-      <div class="entry">
-        <div class="header">
-          <p>city lab biobío</p>
-          <p>07/2025 - 06/2026</p>
-        </div>
-        <h2>data scientist</h2>
-        <!-- <span>i extracted insights and developed several kpi</span> -->
-        <p style="font-size: 16px;">
-          i performed analysis and processing of georeferenced data for specific
-          urban/territorial studies using python and geopandas
-          <br /><br />
-          i also developed both frontend and backend of interactive platforms using
-          react, vue, django, and postgresql
-        </p>
-      </div>
-
-      <div class="entry">
-        <div class="header">
-          <p>genesys global</p>
-          <p>08/2024 - 05/2025</p>
-        </div>
-        <h2>backend developer</h2>
-        <!-- <span>i extracted insights and developed several kpi</span> -->
-        <p style="font-size: 16px;">
-          i developed the backend of a geographic data visualization platform
-          for the talcahuano san vicente port authority to model projects and
-          their impacts
-          <br /><br />
-          i designed the architecture, database, and apis, and created data science
-          indicators using docker, python, django and postgresql
-        </p>
-      </div>
-
-      <div class="entry">
-        <div class="header">
-          <p>ffstudios</p>
-          <p>09/2023 - 08/2024</p>
-        </div>
-        <h2>lead programmer</h2>
-        <!-- <span>i extracted insights and developed several kpi</span> -->
-        <p style="font-size: 16px;">
-          i developed a telescope simulator in unity that uses advanced
-          coordinate systems and transformations to synchronize the night sky
-          with the data
-          <br /><br />
-          i built the simulation logic and interfaces with unity's ui system, alongside
-          the backend which used node.js and mongodb
-        </p>
-      </div>
+    <h1>{t.title}</h1>
+    <div class="list">
+      {
+        t.entries.map((entry, i) => (
+          <>
+            {i > 0 && <div class="separator" />}
+            <div class="entry">
+              <div class="header">
+                <p>{entry.company}</p>
+                <p>
+                  {entry.start} - {entry.end ?? <strong>{t.current}</strong>}
+                </p>
+              </div>
+              <h2>{entry.role}</h2>
+              <p style="font-size: 16px;">
+                {entry.paragraphs.map((paragraph, j) => (
+                  <>
+                    {j > 0 && (
+                      <>
+                        <br />
+                        <br />
+                      </>
+                    )}
+                    {paragraph}
+                  </>
+                ))}
+              </p>
+            </div>
+          </>
+        ))
+      }
     </div>
   </div>
 </div>
@@ -77,15 +63,15 @@
     justify-content: center;
   }
 
-  .grid {
-    /* display: grid;
-    grid-template-columns: 100%;
-    grid-template-rows: repeat(auto, 1fr);
-    row-gap: 16px; */
+  .list {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 32px;
+  }
+
+  .separator {
+    height: 24;
+    border-left: 1px dotted var(--text-color);
   }
 
   h2 {
@@ -99,7 +85,8 @@
   .entry {
     width: 600px;
     padding: 22px 24px;
-    outline: 3px solid var(--text-color);
+    /* outline: 1px solid var(--text-color); */
+    background-color: var(--bg-alt-color);
     border-radius: 24px;
 
     display: flex;
@@ -107,7 +94,10 @@
   }
 
   .entry:first-child {
+    border: 16px solid var(--bg-color);
+    outline: 1px solid var(--accent-color);
     width: 700px;
+    border-radius: 40px;
   }
 
   .header {

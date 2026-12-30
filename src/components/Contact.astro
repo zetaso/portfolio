@@ -1,6 +1,24 @@
+---
+import { getDictionary } from "../i18n";
+
+const t = getDictionary(Astro.currentLocale).contact;
+---
+
 <div id="contact" class="container">
-  <div class="row column">
-    <h1>contact_</h1>
+  <div class="column">
+    <h1>{t.title}</h1>
+    <div class="form column">
+      <div class="row">
+        <input class="inter" type="text" placeholder={t.firstName} />
+        <input class="inter" type="text" placeholder={t.lastName} />
+      </div>
+      <div class="row">
+        <input class="inter" type="email" placeholder={t.email} />
+        <input class="inter" type="tel" placeholder={t.phone} />
+      </div>
+      <textarea class="inter" placeholder={t.message}></textarea>
+      <button>{t.submit}</button>
+    </div>
   </div>
 </div>
 
@@ -17,5 +35,64 @@
     scroll-margin-top: 30vh;
 
     /* outline: 1px dashed #aaa; */
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    gap: 32px;
+  }
+
+  .row {
+    display: flex;
+    gap: 14px;
+  }
+
+  .form {
+    gap: 16px;
+    outline: 1px solid var(--text-color);
+    border-radius: 32px;
+    padding: 24px;
+  }
+
+  .container textarea {
+    width: 100%;
+    resize: vertical;
+  }
+
+  .container h1 {
+    text-align: center;
+  }
+
+  input {
+    width: 220px;
+    font-size: 16px;
+    height: 48px;
+    border: none;
+    border-radius: 999px;
+    padding: 16px;
+    outline: 0px solid var(--text-color);
+    border-radius: 16px;
+    background-color: var(--bg-alt-color);
+  }
+
+  textarea {
+    min-height: calc(8lh + 32px); /* 8 lines + vertical padding */
+    font-size: 16px;
+    border: none;
+    padding: 16px;
+    outline: 0px solid var(--text-color);
+    border-radius: 16px;
+    background-color: var(--bg-alt-color);
+  }
+
+  button {
+    background-color: transparent;
+    border: 3px solid var(--accent-color);
+    border-radius: 16px;
+    padding: 0 12px;
+    font-size: 18px;
+    height: 36px;
   }
 </style>

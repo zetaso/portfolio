@@ -7,5 +7,9 @@ import react from '@astrojs/react';
 export default defineConfig({
   site: 'https://cetaceo.dev',
   base: '/',
+  i18n: {
+    locales: ['en', 'es'],
+    defaultLocale: 'en',
+  },
   integrations: [react()],
 });

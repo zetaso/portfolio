@@ -1,5 +1,8 @@
 ---
 import Rough from "./react/Rough";
+import { getDictionary } from "../i18n";
+
+const t = getDictionary(Astro.currentLocale).about;
 ---
 
 <div id="about" class="container">
@@ -7,35 +10,16 @@ import Rough from "./react/Rough";
     <div class="figure">
       <Rough
         client:load
-        src="dolphin.svg"
+        src="/dolphin.svg"
         width={400}
         stroke="var(--accent-color)"
         strokeWidth={3}
       />
     </div>
     <div class="column">
-      <h1>about me_</h1>
+      <h1>{t.title}</h1>
       <!-- <h2>who am i</h2> -->
-      <p>
-        i am a <i>young developer</i> who loves coding, learning and using multiple
-        languages and technologies to bring ideas to life<br />
-        <br />
-        i am a <strong>software engineer</strong> primarily focused on building efficient,
-        scalable solutions from the beginning, whether i am designing data visualizations,
-        implementing micro-frontends, or handling backend logic and sql queries<br
-        />
-        <br />
-        i graduated with a degree equivalent to a <strong
-          >bachelor of science in computer science</strong
-        > from the <a href="https://www.udec.cl/"
-          ><i>universidad de concepción</i></a
-        ><br />
-        <br />
-        ultimately, i am located in <a
-          href="https://maps.app.goo.gl/qKxCXS9BqTpve8KaA"
-          ><i>concepción, chile</i></a
-        >
-      </p>
+      <p set:html={t.body} />
     </div>
   </div>
 

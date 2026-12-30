@@ -1,31 +1,86 @@
 ---
 import Rough from "./react/Rough";
 import ThemeToggle from "./react/ThemeToggle";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getDictionary, locales, stripLocale, toLocale } from "../i18n";
+
+const locale = toLocale(Astro.currentLocale);
+const otherLocale = locales.find((l) => l !== locale)!;
+const t = getDictionary(locale);
+
+const links = [
+  { href: "#", text: t.nav.home },
+  { href: "#about", text: t.nav.about },
+  { href: "#experience", text: t.nav.experience },
+  { href: "#skills", text: t.nav.skills },
+  { href: "#portfolio", text: t.nav.portfolio },
+  { href: "#contact", text: t.nav.contact },
+];
+
+// letter spacing (em) that makes each bold word as wide as its regular version
+const tighten: Record<string, number> = {
+  home: -0.031,
+  about: -0.0393,
+  experience: -0.0324,
+  skills: -0.0457,
+  portfolio: -0.0408,
+  contact: -0.0429,
+  inicio: -0.0364,
+  "sobre mí": -0.0267,
+  experiencia: -0.0344,
+  habilidades: -0.0351,
+  portafolio: -0.041,
+  contacto: -0.0406,
+};
 ---
 
 <div class="container">
   <div class="navbar">
-    <a class="logo" href="#">
-      <Rough
-        client:load
-        src="icon.svg"
-        height={36}
-        stroke="var(--accent-color)"
-        strokeWidth={3}
-      />
-      <p><strong>cetaceo</strong>.dev</p>
+    <div class="navbar-content">
+      <a class="logo" href="#">
+        <Rough
+          client:load
+          src="/icon.svg"
+          height={36}
+          stroke="var(--accent-color)"
+          strokeWidth={3}
+        />
+        <p>
+          <strong>cetaceo</strong>.dev
+        </p>
+      </a>
       <div class="buttons">
-        <a href="#"><p>home</p></a>
-        <a href="#about"><p>about</p></a>
-        <a href="#experience"><p>experience</p></a>
-        <a href="#skills"><p>skills</p></a>
-        <a href="#portfolio"><p>portfolio</p></a>
-        <a href="#contact"><p>contact</p></a>
+        {links.map(({ href, text }) => (
+          <a href={href}>
+            <p data-text={text} style={`--tighten: ${tighten[text] ?? 0}em`}>
+              {text}
+            </p>
+          </a>
+        ))}
+        <a
+          class="lang"
+          href={getRelativeLocaleUrl(
+            otherLocale,
+            stripLocale(Astro.url.pathname),
+          )}
+          hreflang={otherLocale}
+          title={otherLocale === "es" ? "ver en español" : "view in english"}
+        >
+          <Rough
+            client:load
+            src="/icons/language.svg"
+            width={30}
+            height={30}
+            stroke="var(--accent-color)"
+            strokeWidth={3}
+          />
+          <span>{t.langLabel}</span>
+        </a>
         <ThemeToggle client:load>
           <div class="show-in-light">
             <Rough
               client:load
-              src="sun.svg"
+              src="/icons/sun.svg"
               width={30}
               height={30}
               stroke="var(--accent-color)"
@@ -35,7 +90,7 @@ import ThemeToggle from "./react/ThemeToggle";
           <div class="show-in-dark">
             <Rough
               client:load
-              src="moon.svg"
+              src="/icons/moon.svg"
               width={30}
               height={30}
               stroke="var(--accent-color)"
@@ -44,79 +99,113 @@ import ThemeToggle from "./react/ThemeToggle";
           </div>
         </ThemeToggle>
       </div>
-    </a>
+    </div>
   </div>
-
-  <style>
-    .container {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-    }
-
-    .navbar {
-      position: fixed;
-
-      width: 100%;
-      max-width: 1200px;
-
-      height: 64px;
-
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-    }
-
-    p {
-      margin: 0;
-    }
-
-    a {
-      margin: 0;
-      text-decoration: none;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .logo p {
-      margin: 0;
-    }
-
-    .numbers,
-    .buttons {
-      display: flex;
-      gap: 32px;
-    }
-
-    .buttons a {
-      display: flex;
-      align-items: center;
-      padding: 8px 12px;
-    }
-
-    .buttons a p {
-      position: relative;
-      max-width: 100%;
-    }
-
-    .buttons a:hover p {
-      font-weight: 700;
-    }
-
-    .buttons a:hover p::after {
-      position: absolute;
-      content: "_";
-      font-weight: normal;
-    }
-
-    button {
-      background-color: transparent;
-      padding: 8px;
-      border: none;
-    }
-  </style>
 </div>
+
+<script>
+  // switching language loads another page: come back to the same scroll position
+  const key = "lang-switch-scroll";
+  const saved = sessionStorage.getItem(key);
+  if (saved !== null) {
+    sessionStorage.removeItem(key);
+    window.scrollTo({ top: Number(saved), behavior: "instant" });
+  }
+  document.querySelector(".lang")?.addEventListener("click", () => {
+    sessionStorage.setItem(key, String(window.scrollY));
+  });
+</script>
+
+<style>
+  .container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .navbar {
+    position: fixed;
+
+    width: 100%;
+
+    height: 80px;
+    display: flex;
+
+    background-color: rgb(from var(--bg-color) r g b / 0.8);
+  }
+
+  .navbar-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    margin: 0;
+    text-decoration: none;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo p {
+    margin: 0;
+  }
+
+  .numbers,
+  .buttons {
+    display: flex;
+    gap: 24px;
+  }
+
+  .buttons a {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+  }
+
+  .buttons a p {
+    position: relative;
+  }
+
+  /* the regular text keeps setting the width (just hidden), while the bold
+     copy is painted over it without taking part in the layout */
+  .buttons a:hover p {
+    color: transparent;
+  }
+
+  .buttons a:hover p::after {
+    content: attr(data-text) "_";
+    position: absolute;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    font-weight: 700;
+    /* per word: (regular width - bold width) / letters, so both end together */
+    letter-spacing: var(--tighten);
+    color: var(--text-color);
+  }
+
+  .buttons .lang {
+    gap: 6px;
+    padding: 0;
+    font-size: 18px;
+  }
+
+  button {
+    background-color: transparent;
+    padding: 8px;
+    border: none;
+  }
+</style>

@@ -1,4 +1,12 @@
-<html lang="en">
+---
+import { getAbsoluteLocaleUrl } from "astro:i18n";
+import { locales, stripLocale, toLocale } from "../i18n";
+
+const locale = toLocale(Astro.currentLocale);
+const path = stripLocale(Astro.url.pathname);
+---
+
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -20,8 +28,23 @@
       rel="stylesheet"
     />
 
+    {
+      path !== "404" &&
+        locales.map((l) => (
+          <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, path)} />
+        ))
+    }
+
     <meta name="generator" content={Astro.generator} />
     <title>cetaceo.dev</title>
+
+    <!-- apply the saved theme on every page, before first paint -->
+    <script is:inline>
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    </script>
   </head>
   <body class="inter">
     <slot />
@@ -33,6 +56,7 @@
     color-scheme: light dark;
 
     --bg-color: light-dark(#fafaf0, #0f0f0f);
+    --bg-alt-color: light-dark(#f0f0e6, #171717);
     --text-color: light-dark(#151515, #bbb);
     --accent-color: light-dark(#0f0f0f, #fafaf0);
     --icon-stroke: light-dark(#0f0f0f, #fafaf0);

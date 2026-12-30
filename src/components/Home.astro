@@ -1,30 +1,28 @@
 ---
 import Rough from "./react/Rough";
+import { getDictionary } from "../i18n";
+
+const t = getDictionary(Astro.currentLocale).home;
 ---
 
 <div id="home" class="container">
   <div class="row">
     <div class="column">
-      <h1>
-        hi! <i>nicolas</i> here<br />
-        a software engineer_
-      </h1>
-      <p>
-        i design, develop and deploy <strong class="grad">web apps</strong><br
-        />tailor <strong>data analytics</strong> dashboards for <i>anyone</i><br
-        />create interactive <strong>map data</strong> visualizations
-        <br />
-        <br />
-        and i <strong>love</strong> what i do!
-        <br />
-        check my <a href="#portfolio">projects</a> right away
-      </p>
+      <h1 set:html={t.title} />
+      <p set:html={t.intro} />
       <div class="buttons">
-        <button class="cta"><p>hire me</p></button>
-        <a href="https://github.com/zetaso" class="icon-container">
+        <a href="#contact" class="cta"><p>{t.cta}</p></a>
+        <a
+          href={t.cv.file}
+          target="_blank"
+          rel="noopener"
+          class="icon-container"
+          title={t.cv.label}
+          aria-label={t.cv.label}
+        >
           <Rough
             client:load
-            src="file-text.svg"
+            src="/icons/file-text.svg"
             width={30}
             height={30}
             stroke="var(--accent-color)"
@@ -34,7 +32,7 @@ import Rough from "./react/Rough";
         <a href="https://github.com/zetaso" class="icon-container">
           <Rough
             client:load
-            src="github.svg"
+            src="/icons/brand-github.svg"
             width={30}
             height={30}
             stroke="var(--accent-color)"
@@ -44,7 +42,7 @@ import Rough from "./react/Rough";
         <a href="https://www.linkedin.com/in/zetaso/" class="icon-container">
           <Rough
             client:load
-            src="linkedin.svg"
+            src="/icons/brand-linkedin.svg"
             width={30}
             height={30}
             stroke="var(--accent-color)"
@@ -54,7 +52,7 @@ import Rough from "./react/Rough";
         <!-- <a href="mailto:me@cetaceo.dev" class="icon-container">
         <Rough
           client:load
-          src="mail.svg"
+          src="/icons/mail.svg"
           width={30}
           height={30}
           stroke="var(--accent-color)"
@@ -64,7 +62,7 @@ import Rough from "./react/Rough";
       <a href="tel:+569 4223 6603" class="icon-container">
         <Rough
           client:load
-          src="phone.svg"
+          src="/icons/phone.svg"
           width={30}
           height={30}
           stroke="var(--accent-color)"
@@ -77,7 +75,7 @@ import Rough from "./react/Rough";
       >
         <Rough
           client:load
-          src="pin.svg"
+          src="/icons/map-pin.svg"
           width={30}
           height={30}
           stroke="var(--accent-color)"
@@ -91,7 +89,7 @@ import Rough from "./react/Rough";
   </div> -->
     <Rough
       client:load
-      src="whale.svg"
+      src="/whale.svg"
       height={400}
       stroke="var(--accent-color)"
       strokeWidth={3}
@@ -163,15 +161,19 @@ import Rough from "./react/Rough";
     border: none;
     outline: 3px solid var(--accent-color);
 
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+
     height: 100%;
     padding: 0 12px;
     border-radius: 8px;
 
     background-color: transparent;
     font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
     cursor: pointer;
-  }
-  .cta p {
   }
 
   .cta:hover p {
