@@ -12,4 +12,8 @@ export default defineConfig({
     defaultLocale: 'en',
   },
   integrations: [react()],
+  // the contact form's worker, when it runs locally (see worker/)
+  vite: {
+    server: { proxy: { '/api': 'http://localhost:8787' } },
+  },
 });

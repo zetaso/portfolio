@@ -1,0 +1,313 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Rough from "./react/Rough";
+import RoughCycle from "./react/RoughCycle";
+import { getDictionary, toLocale } from "../i18n";
+
+interface Props {
+  id: "fires" | "metropolitan" | "telescope";
+}
+
+const { id } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const pages = getDictionary(locale).projectPages;
+const t = pages[id];
+
+// the map editor shows one type of element at a time
+const mapEditor = ["hexagons", "polygons", "points", "arcs", "trips"].map(
+  (type) => `map-editor-${type}`,
+);
+
+// texts are in src/i18n, in the same order as `doodles` and `seenIn`. a list of
+// doodles in one place is shown one after another
+const { url, photo, frame, doodles, seenIn } = {
+  fires: {
+    url: "https://reporteincendios.citylabbiobio.cl/",
+    photo: "/photos/fire-viewer.webp",
+    frame: "window",
+    doodles: ["fire-near", "layers", "live-data"],
+    seenIn: [
+      "https://citylabbiobio.cl/datos-para-la-toma-de-decisiones-city-lab-biobio-refuerza-apoyo-tecnico-al-gore-y-libera-visor-publico-por-incendios/",
+      "https://www.diarioconcepcion.cl/economia/2026/01/25/city-lab-biobio-facilita-visor-publico-para-apoyar-gestion-de-la-emergencia.html",
+      "https://www.mediabanco.com/city-lab-biobio-anuncia-su-expansion-nacional-y-presenta-nuevos-desarrollos-tecnologicos-con-datos-diseno-y-planificacion-urbana-al-alcance-de-la-ciudadania/",
+    ],
+  },
+  metropolitan: {
+    url: undefined,
+    photo: "/photos/metropolitanscope.webp",
+    frame: "frame",
+    doodles: ["city-table", "neighbors", "phone-table", mapEditor],
+    seenIn: [
+      locale === "es"
+        ? "https://citylabbiobio.cl/citylab-etmday-2025/"
+        : "https://citylabbiobio.cl/en/city-lab-biobio-at-etmday-2025-the-countrys-largest-entrepreneurship-and-innovation-event/",
+      locale === "es"
+        ? "https://citylabbiobio.cl/tour-de-la-innovacion-2025-el-desafio-de-mejorar-los-entornos-urbanos-del-biobio/"
+        : "https://citylabbiobio.cl/en/innovation-tour-2025-takes-on-the-challenge-of-improving-urban-environments-across-biobio/",
+      "https://faro.udd.cl/files/2025/09/br-52-citylab.pdf",
+      "https://www.mediabanco.com/city-lab-biobio-anuncia-su-expansion-nacional-y-presenta-nuevos-desarrollos-tecnologicos-con-datos-diseno-y-planificacion-urbana-al-alcance-de-la-ciudadania/",
+      "https://citylabbiobio.cl/tecnologia-e-innovacion/",
+    ],
+  },
+  telescope: {
+    url: "https://boly.cl/juegos/3",
+    photo: "/photos/atacamascope.webp",
+    frame: "window-wide",
+    doodles: ["telescope", "southern-sky", "celestial-sphere"],
+    seenIn: [
+      "https://boly.cl/juegos/3",
+      "https://www.df.cl/df-lab/innovacion-y-startups/atacama-scope-la-startup-chilena-que-busca-revolucionar-la-ensenanza-del",
+      "https://globalstartups.tech/2025/08/18/how-atacamascope-is-inspiring-the-next-generation-of-astronomers/",
+    ],
+  },
+}[id];
+---
+
+<article>
+  <a class="back" href={`${getRelativeLocaleUrl(locale, "")}#portfolio`}>
+    <Rough
+      client:load
+      src="/icons/arrow-left.svg"
+      width={24}
+      height={24}
+      stroke="var(--accent-color)"
+      strokeWidth={2}
+    />
+    <span>{pages.back}</span>
+  </a>
+  <h1>{t.title}</h1>
+  <p class="meta">{t.meta}</p>
+  <p>{t.intro}</p>
+  {url && (
+    <p class="visit">
+      <a href={url} target="_blank" rel="noopener">{t.link}</a>
+    </p>
+  )}
+
+  <figure>
+    <div class:list={["framed", frame]}>
+      <img src={photo} alt={t.photo} />
+      <Rough
+        client:load
+        src={`/doodles/${frame}.svg`}
+        width={700}
+        stroke="var(--accent-color)"
+        strokeWidth={3}
+      />
+    </div>
+    <figcaption>{t.photo}</figcaption>
+  </figure>
+
+  {t.sections.map(({ title, text, items }, i) => (
+    <section>
+      <div>
+        <h2>{title}</h2>
+        <p>{text}</p>
+        {items && (
+          <ul>
+            {items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div class="doodle" aria-hidden="true">
+        <RoughCycle
+          client:load
+          srcs={[doodles[i]].flat().map((name) => `/doodles/${name}.svg`)}
+          width={300}
+          stroke="var(--accent-color)"
+          strokeWidth={3}
+        />
+      </div>
+    </section>
+  ))}
+
+  <section>
+    <div>
+      <h2>{pages.seenIn}</h2>
+      <ul>
+        {t.seenInItems.map(({ source, text }, i) => (
+          <li>
+            <a href={seenIn[i]} target="_blank" rel="noopener">
+              {source}
+            </a>
+            : {text}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="doodle" aria-hidden="true">
+      <Rough
+        client:load
+        src="/doodles/seen-in.svg"
+        width={300}
+        stroke="var(--accent-color)"
+        strokeWidth={3}
+      />
+    </div>
+  </section>
+</article>
+
+<style>
+  article {
+    max-width: 848px;
+    margin: 0 auto;
+    padding: 130px 24px 20vh;
+  }
+
+  .back {
+    width: max-content;
+    font-size: 16px;
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  h1 {
+    margin: 24px 0 8px;
+    overflow-wrap: break-word;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  p,
+  li {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .visit {
+    margin-top: 12px;
+    font-weight: 700;
+  }
+
+  .meta {
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  li + li {
+    margin-top: 8px;
+  }
+
+  p + ul {
+    margin-top: 12px;
+  }
+
+  /* text with a big doodle beside it, in zigzag: right, left, right...
+     (above the text on phones) */
+  section {
+    margin-top: 72px;
+
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    align-items: center;
+    gap: 48px;
+  }
+
+  section:nth-of-type(even) {
+    grid-template-columns: 300px 1fr;
+  }
+
+  section:nth-of-type(even) .doodle {
+    order: -1;
+  }
+
+  .doodle :global(svg) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 700px) {
+    section,
+    section:nth-of-type(even) {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .doodle {
+      order: -1;
+      width: 220px;
+      margin: 0 auto;
+    }
+  }
+
+  figure {
+    max-width: 700px;
+    margin: 56px auto 0;
+  }
+
+  figcaption {
+    margin-top: 12px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  /* an image with a hand-drawn frame over it (see the numbers in each svg) */
+  .framed {
+    position: relative;
+  }
+
+  .framed img {
+    position: absolute;
+    object-fit: cover;
+  }
+
+  .framed :global(svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .window {
+    aspect-ratio: 700 / 530;
+  }
+
+  .window img {
+    left: 2%;
+    top: 9.4%;
+    width: 96%;
+    height: 88%;
+    border-radius: 0 0 10px 10px;
+  }
+
+  /* for wide screenshots */
+  .window-wide {
+    aspect-ratio: 700 / 441;
+  }
+
+  .window-wide img {
+    left: 2%;
+    top: 11.3%;
+    width: 96%;
+    height: 85.5%;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .frame {
+    aspect-ratio: 460 / 280;
+  }
+
+  .frame img {
+    left: 5.2%;
+    top: 8.6%;
+    width: 89.6%;
+    height: 82.8%;
+  }
+</style>

@@ -5,6 +5,24 @@ import './Rough.css'
 // 1. GLOBAL CACHE: Prevent re-fetching the same SVG over and over
 const svgCache = new Map();
 
+// a path with `data-trip` is a route: only a short piece of it is drawn, and it
+// moves along. the value (0 to 1) is where it starts. in the svg's units:
+const TRIP_LENGTH = 28;
+const TRIP_SPEED = 32; // per second
+
+function tripPoints({ route, length, start }) {
+  const total = length + TRIP_LENGTH;
+  const head = (start * total + (performance.now() / 1000) * TRIP_SPEED) % total;
+  const from = Math.max(0, head - TRIP_LENGTH);
+  const to = Math.min(length, head);
+  const steps = Math.max(1, Math.ceil((to - from) / 3));
+
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const { x, y } = route.getPointAtLength(from + ((to - from) * i) / steps);
+    return [x, y];
+  });
+}
+
 export default function Rough({
   src,
   width = Number | null,
@@ -110,7 +128,12 @@ export default function Rough({
 
           // Extract attributes based on shape type
           let data = null;
-          if (tagName === 'path') data = { d: shape.getAttribute('d') };
+          if (tagName === 'path' && shape.hasAttribute('data-trip')) {
+            const route = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            route.setAttribute('d', shape.getAttribute('d'));
+            data = { route, length: route.getTotalLength(), start: parseFloat(shape.getAttribute('data-trip')) || 0 };
+          }
+          else if (tagName === 'path') data = { d: shape.getAttribute('d') };
           else if (tagName === 'circle') data = { cx: parseFloat(shape.getAttribute('cx')||0), cy: parseFloat(shape.getAttribute('cy')||0), r: parseFloat(shape.getAttribute('r')||0) };
           else if (tagName === 'rect') data = { x: parseFloat(shape.getAttribute('x')||0), y: parseFloat(shape.getAttribute('y')||0), w: parseFloat(shape.getAttribute('width')||0), h: parseFloat(shape.getAttribute('height')||0) };
           else if (tagName === 'line') data = { x1: parseFloat(shape.getAttribute('x1')||0), y1: parseFloat(shape.getAttribute('y1')||0), x2: parseFloat(shape.getAttribute('x2')||0), y2: parseFloat(shape.getAttribute('y2')||0) };
@@ -126,11 +149,20 @@ export default function Rough({
             }
           }
 
-          if (data) acc.push({ tagName, data, transform: transform.trim() });
+          // `data-stroke` and `data-fill` give a shape its own colors
+          const colors = {};
+          if (shape.hasAttribute('data-fill')) {
+            colors.fill = shape.getAttribute('data-fill');
+            colors.fillStyle = 'solid';
+            colors.stroke = 'none'; // the outline wobbles apart from the fill and leaves gaps
+          }
+          if (shape.hasAttribute('data-stroke')) colors.stroke = shape.getAttribute('data-stroke');
+
+          if (data) acc.push({ tagName, data, colors, transform: transform.trim() });
           return acc;
         }, []);
 
-        const options = {
+        const baseOptions = {
           roughness: 1 * scaleInverse,
           bowing: 0.5 * scaleInverse,
           stroke,
@@ -143,10 +175,12 @@ export default function Rough({
         const renderFrame = () => {
           container.innerHTML = ''; // Fast way to clear child nodes
 
-          parsedShapes.forEach(({ tagName, data, transform }) => {
+          parsedShapes.forEach(({ tagName, data, colors, transform }) => {
+            const options = { ...baseOptions, ...colors };
             let roughNode = null;
 
-            if (tagName === 'path' && data.d) roughNode = rc.path(data.d, options);
+            if (data.route) roughNode = rc.linearPath(tripPoints(data), options);
+            else if (tagName === 'path' && data.d) roughNode = rc.path(data.d, options);
             else if (tagName === 'circle') roughNode = rc.circle(data.cx, data.cy, data.r * 2, options);
             else if (tagName === 'rect') roughNode = rc.rectangle(data.x, data.y, data.w, data.h, options);
             else if (tagName === 'line') roughNode = rc.line(data.x1, data.y1, data.x2, data.y2, options);

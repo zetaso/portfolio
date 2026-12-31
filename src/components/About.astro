@@ -66,5 +66,31 @@ const t = getDictionary(Astro.currentLocale).about;
     p {
       margin-bottom: 16px !important;
     }
+
+    .figure :global(svg) {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 1048px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .container {
+        scroll-margin-top: 14vh;
+      }
+
+      .row {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .figure {
+        width: min(100%, 300px);
+      }
+    }
   </style>
 </div>

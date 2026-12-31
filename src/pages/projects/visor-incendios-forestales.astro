@@ -1,0 +1,14 @@
+---
+import ProjectPage from "../../components/ProjectPage.astro";
+import NavbarLayout from "../../layouts/NavbarLayout.astro";
+import { getDictionary } from "../../i18n";
+
+const t = getDictionary(Astro.currentLocale);
+---
+
+<NavbarLayout
+  title={`${t.portfolio.projects.fires.name} - cetaceo.dev`}
+  description={t.projectPages.fires.intro}
+>
+  <ProjectPage id="fires" />
+</NavbarLayout>

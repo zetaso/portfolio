@@ -1,0 +1,5 @@
+# copy to .dev.vars (git ignores it) to try the form locally:
+# "npx wrangler dev" in this folder, next to the site's dev server
+ALLOWED_ORIGIN=http://localhost:4321
+RESEND_API_KEY=
+CONTACT_EMAIL_TO=

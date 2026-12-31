@@ -71,6 +71,16 @@ const path = stripLocale(Astro.url.pathname);
     color: var(--text-color);
   }
 
+  /* links to other websites end with an icon, except the ones that already are
+     an icon. the no-break space keeps it on the same line as the last word */
+  a[href^="http"]:not(.icon-container)::after {
+    content: "\00a0";
+    margin-left: 2px;
+    padding: 4px 0 4px 20px; /* room for the 24px icon, without changing the line's height */
+    background-color: currentColor;
+    mask: url("/icons/external-link.svg") center / 24px no-repeat;
+  }
+
   h1,
   h2,
   h3,
@@ -103,7 +113,7 @@ const path = stripLocale(Astro.url.pathname);
   } */
 
   h1 {
-    font-size: 36px;
+    font-size: min(36px, 7.8vw); /* the longest titles fit in one line on phones */
   }
 
   button {

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" fill="none" stroke="#000">
+  <!-- a map editor: options on the left, and only trips on the map -->
+  <path d="M8 10 L192 10 L192 150 L8 150 Z M62 10 L62 150" />
+  <path d="M18 20 L30 20 L30 32 L18 32 Z M38 26 L53 26" />
+  <path d="M18 46 L30 46 L30 58 L18 58 Z M38 52 L53 52" />
+  <path d="M18 72 L30 72 L30 84 L18 84 Z M38 78 L53 78" />
+  <path d="M18 98 L30 98 L30 110 L18 110 Z M38 104 L53 104" />
+  <path d="M18 124 L30 124 L30 136 L18 136 Z M38 130 L53 130 M20 130 L24 134 L33 121" />
+  <path data-trip="0.05" d="M68 34 C96 22 108 58 134 46 C156 36 164 24 186 34" />
+  <path data-trip="0.55" d="M186 58 C160 48 150 82 124 72 C100 62 92 80 68 70" />
+  <path data-trip="0.3" d="M68 98 C90 84 104 112 128 98 C150 86 164 106 186 92" />
+  <path data-trip="0.8" d="M186 124 C164 138 146 108 122 124 C102 138 88 120 68 130" />
+  <path data-trip="0.45" d="M84 16 C70 48 104 62 90 92 C80 114 98 126 92 144" />
+  <path data-trip="0.15" d="M150 144 C166 120 130 104 146 78 C160 56 136 40 148 16" />
+  <path data-trip="0.7" d="M118 16 C130 40 106 58 116 84 C124 106 108 124 118 144" />
+</svg>

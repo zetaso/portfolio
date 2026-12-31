@@ -7,9 +7,8 @@ const locale = toLocale(Astro.currentLocale);
 const otherLocale = locales.find((l) => l !== locale)!;
 const t = getDictionary(locale);
 
-// outside the portfolio page, the sections are one page away
-const portfolio = getRelativeLocaleUrl(locale, "portfolio");
-const base = stripLocale(Astro.url.pathname) === "portfolio" ? "" : portfolio;
+// outside the main page, the sections are one page away
+const base = stripLocale(Astro.url.pathname) === "" ? "" : getRelativeLocaleUrl(locale, "");
 
 const links = [
   { href: `${base}#`, text: t.nav.home },
@@ -17,7 +16,7 @@ const links = [
   { href: `${base}#experience`, text: t.nav.experience },
   { href: `${base}#skills`, text: t.nav.skills },
   { href: `${base}#portfolio`, text: t.nav.portfolio },
-  { href: `${base}#contact`, text: t.nav.contact },
+  // { href: `${base}#contact`, text: t.nav.contact },
 ];
 
 // letter spacing (em) that makes each bold word as wide as its regular version
@@ -34,6 +33,8 @@ const tighten: Record<string, number> = {
   habilidades: -0.0351,
   portafolio: -0.041,
   contacto: -0.0406,
+  en: -0.0282,
+  es: -0.0334,
 };
 ---
 
@@ -52,7 +53,35 @@ const tighten: Record<string, number> = {
           <strong>cetaceo</strong>.dev
         </p>
       </a>
-      <div class="buttons">
+      <button
+        class="menu"
+        type="button"
+        aria-label={t.nav.menu}
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span class="open-icon">
+          <Rough
+            client:load
+            src="/icons/menu-2.svg"
+            width={32}
+            height={32}
+            stroke="var(--accent-color)"
+            strokeWidth={3}
+          />
+        </span>
+        <span class="close-icon">
+          <Rough
+            client:load
+            src="/icons/x.svg"
+            width={32}
+            height={32}
+            stroke="var(--accent-color)"
+            strokeWidth={3}
+          />
+        </span>
+      </button>
+      <div class="buttons" id="nav-links">
         {links.map(({ href, text }) => (
           <a href={href}>
             <p data-text={text} style={`--tighten: ${tighten[text] ?? 0}em`}>
@@ -69,7 +98,12 @@ const tighten: Record<string, number> = {
           hreflang={otherLocale}
           title={otherLocale === "es" ? "ver en español" : "view in english"}
         >
-          <span>{t.langLabel}</span>
+          <p
+            data-text={t.langLabel}
+            style={`--tighten: ${tighten[t.langLabel] ?? 0}em`}
+          >
+            {t.langLabel}
+          </p>
         </a>
       </div>
     </div>
@@ -86,6 +120,21 @@ const tighten: Record<string, number> = {
   }
   document.querySelector(".lang")?.addEventListener("click", () => {
     sessionStorage.setItem(key, String(window.scrollY));
+  });
+
+  // the menu of narrow screens
+  const menu = document.querySelector<HTMLButtonElement>(".menu")!;
+  const setMenu = (open: boolean) =>
+    menu.setAttribute("aria-expanded", String(open));
+
+  menu.addEventListener("click", () =>
+    setMenu(menu.getAttribute("aria-expanded") !== "true"),
+  );
+  document
+    .querySelectorAll("#nav-links a")
+    .forEach((link) => link.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
   });
 </script>
 
@@ -110,7 +159,7 @@ const tighten: Record<string, number> = {
 
   .navbar-content {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1000px; /* like the sections */
     margin: auto;
 
     display: flex;
@@ -172,7 +221,6 @@ const tighten: Record<string, number> = {
   }
 
   .buttons .lang {
-    padding: 0;
     font-size: 18px;
   }
 
@@ -180,5 +228,63 @@ const tighten: Record<string, number> = {
     background-color: transparent;
     padding: 8px;
     border: none;
+  }
+
+  .menu {
+    display: none;
+    cursor: pointer;
+  }
+
+  /* the last link's padding goes outside, so its text ends where the sections do */
+  @media (min-width: 1001px) {
+    .buttons {
+      margin-right: -12px;
+    }
+  }
+
+  @media (max-width: 1048px) {
+    .navbar-content {
+      padding: 0 24px;
+    }
+  }
+
+  /* the links don't fit in one line: they go in a panel below the bar */
+  @media (max-width: 1000px) {
+    .menu {
+      display: block;
+      margin-right: -8px; /* its padding, so the icon lines up with the page */
+    }
+
+    .menu[aria-expanded="false"] .close-icon,
+    .menu[aria-expanded="true"] .open-icon {
+      display: none;
+    }
+
+    .buttons {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      padding: 0 12px 16px;
+      background-color: var(--bg-color);
+      border-bottom: 1px solid var(--accent-color);
+
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .buttons a {
+      padding: 12px;
+    }
+
+    .menu[aria-expanded="false"] + .buttons {
+      display: none;
+    }
+
+    .navbar:has(.menu[aria-expanded="true"]) {
+      background-color: var(--bg-color);
+    }
   }
 </style>

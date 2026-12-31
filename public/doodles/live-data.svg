@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" fill="none" stroke="#000">
+  <!-- data that arrives by the clock, is stored, and shown on a screen -->
+  <path d="M8 32 C8 19.9 17.9 10 30 10 C42.1 10 52 19.9 52 32 C52 44.1 42.1 54 30 54 C17.9 54 8 44.1 8 32 Z" />
+  <path d="M30 19 L30 33 L40 38" />
+  <path d="M58 34 L84 34 M76 27 L85 34 L76 42" />
+  <path d="M96 18 C96 8 140 8 140 18 C140 28 96 28 96 18 Z M96 18 L96 52 C96 62 140 62 140 52 L140 18 M96 35 C96 45 140 45 140 35" />
+  <path d="M118 66 L118 82 M111 75 L118 83 L125 75" />
+  <path d="M58 90 L180 90 L180 142 L58 142 Z" />
+  <path d="M70 132 L88 112 L106 124 L128 102 L146 114 L168 98" />
+</svg>

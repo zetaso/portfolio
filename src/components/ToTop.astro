@@ -1,0 +1,22 @@
+---
+import { getDictionary } from "../i18n";
+
+const t = getDictionary(Astro.currentLocale);
+---
+
+<a class="to-top" href="#home">{t.toTop}</a>
+
+<style>
+  .to-top {
+    display: block;
+    width: max-content;
+    /* the section above leaves 30vh: this sits in the middle of that space */
+    margin: -20vh auto 12vh;
+    font-size: 18px;
+    text-decoration: none;
+  }
+
+  .to-top:hover {
+    text-decoration: underline;
+  }
+</style>

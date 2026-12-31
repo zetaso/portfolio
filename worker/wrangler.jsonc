@@ -1,0 +1,19 @@
+// the contact form's worker. the rest of the site is static, on github pages.
+// deploy: cd worker && npx wrangler deploy
+// secrets, never here: npx wrangler secret put RESEND_API_KEY (and CONTACT_EMAIL_TO)
+{
+  "name": "portfolio-contact",
+  "main": "./index.js",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": false,
+  "routes": [{ "pattern": "cetaceo.dev/api/contact", "zone_name": "cetaceo.dev" }],
+  "observability": { "enabled": true },
+  "vars": {
+    "ALLOWED_ORIGIN": "https://cetaceo.dev",
+    // resend's test sender: it only delivers to the resend account's own email
+    "CONTACT_EMAIL_FROM": "cetaceo.dev <onboarding@resend.dev>"
+  },
+  "ratelimits": [
+    { "name": "CONTACT_LIMITER", "namespace_id": "2001", "simple": { "limit": 3, "period": 60 } }
+  ]
+}

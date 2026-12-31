@@ -2,37 +2,85 @@
 import { getDictionary } from "../i18n";
 
 const t = getDictionary(Astro.currentLocale).contact;
+const lastName = `${t.lastName} (${t.optional})`;
+const phone = `${t.phone} (${t.optional})`;
 ---
 
 <div id="contact" class="container">
   <div class="column">
     <h1>{t.title}</h1>
-    <div class="form column">
+    <form
+      class="form column"
+      method="post"
+      action="/api/contact"
+      data-submit={t.submit}
+      data-sending={t.sending}
+      data-sent={t.sent}
+      data-invalid={t.invalid}
+      data-too-many={t.tooMany}
+      data-failed={t.failed}
+    >
       <div class="row">
-        <input class="inter" type="text" placeholder={t.firstName} />
-        <input class="inter" type="text" placeholder={t.lastName} />
+        <input class="inter" type="text" name="firstName" placeholder={t.firstName} aria-label={t.firstName} autocomplete="given-name" maxlength="100" required />
+        <input class="inter" type="text" name="lastName" placeholder={lastName} aria-label={lastName} autocomplete="family-name" maxlength="100" />
       </div>
       <div class="row">
-        <input class="inter" type="email" placeholder={t.email} />
-        <input class="inter" type="tel" placeholder={t.phone} />
+        <input class="inter" type="email" name="email" placeholder={t.email} aria-label={t.email} autocomplete="email" maxlength="200" required />
+        <input class="inter" type="tel" name="phone" placeholder={phone} aria-label={phone} autocomplete="tel" maxlength="30" />
       </div>
-      <textarea class="inter" placeholder={t.message}></textarea>
-      <button>{t.submit}</button>
-    </div>
+      <textarea class="inter" name="message" placeholder={t.message} aria-label={t.message} maxlength="5000" required></textarea>
+      <!-- only bots fill this one -->
+      <div class="trap" aria-hidden="true">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <button type="submit">{t.submit}</button>
+      <p class="status" role="status"></p>
+    </form>
   </div>
 </div>
 
+<script>
+  // worker/index.js receives it
+  const form = document.querySelector<HTMLFormElement>("#contact form")!;
+  const button = form.querySelector("button")!;
+  const status = form.querySelector(".status")!;
+  const texts = form.dataset;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+
+    const body = new FormData(form);
+    button.disabled = true;
+    button.textContent = texts.sending!;
+    status.textContent = "";
+
+    let code = 0; // no connection
+    try {
+      code = (await fetch(form.action, { method: "POST", body })).status;
+    } catch {}
+
+    if (code === 200) form.reset();
+    status.textContent =
+      { 200: texts.sent, 400: texts.invalid, 429: texts.tooMany }[code] ?? texts.failed!;
+    button.disabled = false;
+    button.textContent = texts.submit!;
+  });
+</script>
+
 <style>
   .container {
-    /* min-height: 80vh; */
+    /* with the 10vh above and the 30vh below it fills the screen, so the page
+       can always scroll until the title is at the top */
+    min-height: 60vh;
     max-width: 900px;
     margin: 0 auto 30vh;
 
     display: flex;
-    align-items: center;
+    align-items: start;
     justify-content: center;
 
-    scroll-margin-top: 30vh;
+    scroll-margin-top: 10vh;
 
     /* outline: 1px dashed #aaa; */
   }
@@ -94,5 +142,54 @@ const t = getDictionary(Astro.currentLocale).contact;
     padding: 0 12px;
     font-size: 18px;
     height: 36px;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline-width: 2px;
+  }
+
+  .trap {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .status {
+    margin: 0;
+    max-width: 454px; /* the two fields above, so a long text doesn't widen the form */
+    text-align: center;
+  }
+
+  .status:empty {
+    display: none;
+  }
+
+  @media (max-width: 948px) {
+    .container {
+      padding: 0 24px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .container > .column,
+    input {
+      width: 100%;
+    }
+
+    .row {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form {
+      padding: 20px;
+      border-radius: 24px;
+    }
   }
 </style>

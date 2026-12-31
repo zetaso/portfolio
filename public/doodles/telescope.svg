@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 177" fill="none" stroke="#000">
+  <!-- a telescope looking at the stars, by day and by night -->
+  <!-- the night sky -->
+  <path data-fill="var(--accent-color)" d="M100 5 C135 -1 178 2 192 20 C202 34 200 60 188 70 C174 80 152 66 128 63 C102 60 82 68 60 69 C34 71 12 66 5 46 C-1 26 14 9 40 6 C60 4 80 8 100 5 Z" />
+  <!-- same telescope as public/icons/telescope.svg, tilted to the stars -->
+  <path d="M47 170.5 l27 -22.5 l27 22.5" />
+  <path d="M74 134.5 l0 36" />
+  <path d="M36.5 146.3 l1 1.1 c3.2 3.3 8.4 3.9 12.3 1.4 l57.2 -37.1 a4.6 4.6 0 0 0 1 -7 l-16.3 -18 a4.9 4.9 0 0 0 -6.8 -0.4 l-0.2 0.2 l-47.9 46.3 c-3.9 3.7 -4 9.7 -0.4 13.5 l0 0" />
+  <path d="M74.7 97.4 l18.7 21.1" />
+  <path data-stroke="var(--bg-color)" d="M165 34 L179 34 M172 27 L172 41" />
+  <path data-stroke="var(--bg-color)" d="M146 20 L154 20 M150 16 L150 24" />
+  <path data-stroke="var(--bg-color)" d="M175 56 L183 56 M179 52 L179 60" />
+  <path data-stroke="var(--bg-color)" d="M52 40 C40 44 26 34 28 18 C12 24 12 50 32 54 C42 56 50 50 52 40 Z" />
+</svg>

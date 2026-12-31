@@ -11,7 +11,8 @@ const t = getDictionary(Astro.currentLocale).home;
       <h1 set:html={t.title} />
       <p set:html={t.intro} />
       <div class="buttons">
-        <a href="#contact" class="cta"><p>{t.cta}</p></a>
+        {/* to #contact when the form is back */}
+        <a href="https://www.linkedin.com/in/zetaso/" class="cta"><p>{t.cta}</p></a>
         <a
           href={t.cv.file}
           target="_blank"
@@ -49,7 +50,7 @@ const t = getDictionary(Astro.currentLocale).home;
             strokeWidth={3}
           />
         </a>
-        <!-- <a href="mailto:me@cetaceo.dev" class="icon-container">
+        {/* <a href="mailto:me@cetaceo.dev" class="icon-container">
         <Rough
           client:load
           src="/icons/mail.svg"
@@ -59,7 +60,7 @@ const t = getDictionary(Astro.currentLocale).home;
           strokeWidth={3}
         />
       </a>
-      <a href="tel:+569 4223 6603" class="icon-container">
+      <a href="tel:" class="icon-container">
         <Rough
           client:load
           src="/icons/phone.svg"
@@ -81,7 +82,7 @@ const t = getDictionary(Astro.currentLocale).home;
           stroke="var(--accent-color)"
           strokeWidth={3}
         />
-      </a> -->
+      </a> */}
       </div>
     </div>
     <!-- <div class="hook">
@@ -212,5 +213,57 @@ const t = getDictionary(Astro.currentLocale).home;
   }
 
   .icon {
+  }
+
+  .row :global(svg) {
+    max-width: 100%;
+  }
+
+  /* a smaller whale leaves room for the title */
+  @media (max-width: 1100px) {
+    .container {
+      padding: 0 24px;
+    }
+
+    .row {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .row > :global(astro-island > svg) {
+      width: min(420px, 45vw);
+      height: auto;
+    }
+  }
+
+  /* the whale goes above the text */
+  @media (max-width: 900px) {
+    .container {
+      height: auto;
+      min-height: 100vh;
+      padding: 104px 24px 96px;
+    }
+
+    .row {
+      min-width: 0;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .row > :global(astro-island > svg) {
+      width: min(100%, 380px);
+      height: auto;
+    }
+
+    h1 {
+      font-size: min(36px, 6.7vw);
+      white-space: nowrap;
+    }
+
+    .buttons {
+      align-self: center;
+      gap: 20px;
+    }
   }
 </style>

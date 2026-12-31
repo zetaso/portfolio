@@ -12,24 +12,30 @@ const projects: {
   image: string;
   tech: string[];
   url?: string;
-  featured?: boolean; // full width
 }[] = [
   {
     id: "port",
     image: "/icons/ship.svg",
     tech: ["react", "django", "postgis", "docker"],
     url: getRelativeLocaleUrl(locale, "projects/ciudad-portuaria"),
-    featured: true,
   },
   {
-    id: "mobility",
-    image: "/icons/map-route.svg",
-    tech: ["python", "django", "websockets", "react", "vue", "aws"],
+    id: "fires",
+    image: "/icons/flame.svg",
+    tech: ["react", "deck.gl", "mapbox", "aws"],
+    url: getRelativeLocaleUrl(locale, "projects/visor-incendios-forestales"),
+  },
+  {
+    id: "metropolitan",
+    image: "/icons/buildings.svg",
+    tech: ["react", "deck.gl", "vue", "django", "postgresql"],
+    url: getRelativeLocaleUrl(locale, "projects/metropolitanscope"),
   },
   {
     id: "telescope",
     image: "/icons/telescope.svg",
     tech: ["unity", "c#", "node.js", "mongodb"],
+    url: getRelativeLocaleUrl(locale, "projects/atacamascope"),
   },
   {
     id: "site",
@@ -43,8 +49,8 @@ const projects: {
   <h1>{t.title}</h1>
   <div class="projects">
     {
-      projects.map(({ id, image, tech, url, featured }) => (
-        <article class:list={["project", { featured, link: url }]}>
+      projects.map(({ id, image, tech, url }) => (
+        <article class:list={["project", { link: url }]}>
           <div class="image">
             <Rough
               client:load
@@ -105,24 +111,9 @@ const projects: {
     gap: 8px;
   }
 
-  .featured {
-    grid-column: 1 / -1;
-  }
-
   @media (min-width: 850px) {
     .projects {
       grid-template-columns: repeat(3, 1fr);
-    }
-
-    .featured {
-      flex-direction: row;
-      gap: 24px;
-    }
-
-    .featured .image {
-      flex: 1;
-      height: auto;
-      min-height: 220px;
     }
   }
 
@@ -181,5 +172,11 @@ const projects: {
     padding-top: 8px;
     font-weight: 400;
     color: var(--accent-color);
+  }
+
+  @media (max-width: 1048px) {
+    .container {
+      padding: 0 24px;
+    }
   }
 </style>

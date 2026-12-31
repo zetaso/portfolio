@@ -17,7 +17,7 @@ export function getDictionary(locale: string | undefined): Dictionary {
   return dictionaries[toLocale(locale)];
 }
 
-/** "/es/portfolio" -> "portfolio" */
+/** "/es/projects/x" -> "projects/x" */
 export function stripLocale(pathname: string): string {
   const [first, ...rest] = pathname.split("/").filter(Boolean);
   if (!first) return "";

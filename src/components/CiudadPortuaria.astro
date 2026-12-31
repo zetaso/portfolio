@@ -16,11 +16,6 @@ const urls = [
   "https://www.media.mit.edu/events/co-creating-sustainable-cities-a-dynamic-participatory-workshop-for-talcahuano/",
 ];
 
-// photos wait for permission: they only show on the dev server, and git ignores
-// their folder. to publish them, move them out of photos-preview, update the
-// paths and remove this
-const showPhotos = import.meta.env.DEV;
-
 // center of each label over public/doodles/ciudad-portuaria.svg (900 x 430)
 const labels = [
   { x: 120, y: 95, text: t.sketch.frontend },
@@ -37,7 +32,7 @@ const labels = [
   <article>
     <a
       class="back"
-      href={`${getRelativeLocaleUrl(locale, "portfolio")}#portfolio`}
+      href={`${getRelativeLocaleUrl(locale, "")}#portfolio`}
     >
       <Rough
         client:load
@@ -50,23 +45,22 @@ const labels = [
       <span>{t.back}</span>
     </a>
     <h1>{t.title}</h1>
+    <p class="meta">{t.meta}</p>
     <p>{t.intro}</p>
 
-    {showPhotos && (
-      <figure class="window">
-        <div class="framed">
-          <img src="/photos-preview/interface.webp" alt={t.photos.interface} />
-          <Rough
-            client:load
-            src="/doodles/window.svg"
-            width={700}
-            stroke="var(--accent-color)"
-            strokeWidth={3}
-          />
-        </div>
-        <figcaption>{t.photos.interface}</figcaption>
-      </figure>
-    )}
+    <figure class="window">
+      <div class="framed">
+        <img src="/photos/interface.webp" alt={t.photos.interface} />
+        <Rough
+          client:load
+          src="/doodles/window.svg"
+          width={700}
+          stroke="var(--accent-color)"
+          strokeWidth={3}
+        />
+      </div>
+      <figcaption>{t.photos.interface}</figcaption>
+    </figure>
 
     <section>
       <div>
@@ -160,27 +154,25 @@ const labels = [
       </div>
     </section>
 
-    {showPhotos && (
-      <section class="launch">
-        <div>
-          <h2>{t.launch.title}</h2>
-          <p>{t.launch.text}</p>
+    <section class="launch">
+      <div>
+        <h2>{t.launch.title}</h2>
+        <p>{t.launch.text}</p>
+      </div>
+      <figure class="doodle">
+        <div class="framed">
+          <img src="/photos/launch-team.webp" alt={t.photos.team} />
+          <Rough
+            client:load
+            src="/doodles/frame.svg"
+            width={460}
+            stroke="var(--accent-color)"
+            strokeWidth={3}
+          />
         </div>
-        <figure class="doodle">
-          <div class="framed">
-            <img src="/photos-preview/launch-team.webp" alt={t.photos.team} />
-            <Rough
-              client:load
-              src="/doodles/frame.svg"
-              width={460}
-              stroke="var(--accent-color)"
-              strokeWidth={3}
-            />
-          </div>
-          <figcaption>{t.photos.team}</figcaption>
-        </figure>
-      </section>
-    )}
+        <figcaption>{t.photos.team}</figcaption>
+      </figure>
+    </section>
 
     <section>
       <div>
@@ -289,6 +281,12 @@ const labels = [
   li {
     font-size: 18px;
     line-height: 1.5;
+  }
+
+  .meta {
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 500;
   }
 
   ul {

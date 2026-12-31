@@ -36,6 +36,7 @@ const groups = [
       { icon: "brand-tailwind", name: "Tailwind CSS" },
       { icon: "brand-pandas", name: "pandas" },
       { icon: "brand-geopandas", name: "GeoPandas" },
+      { icon: "brand-deckgl", name: "deck.gl" },
     ],
   },
   {
@@ -57,11 +58,11 @@ const groups = [
 <div id="skills" class="container">
   <div class="row column">
     <h1>{t.title}</h1>
-    {
-      groups.map(({ title, items }) => (
-        <>
-          <p>{title}</p>
+    <div class="groups">
+      {
+        groups.map(({ title, items }) => (
           <div class="icon-list">
+            <p class="title">{title}</p>
             {items.map(({ icon, name }) => (
               <div class="skill">
                 <Rough
@@ -75,9 +76,9 @@ const groups = [
               </div>
             ))}
           </div>
-        </>
-      ))
-    }
+        ))
+      }
+    </div>
   </div>
 </div>
 
@@ -91,15 +92,40 @@ const groups = [
     align-items: center;
     justify-content: center;
 
-    scroll-margin-top: 30vh;
+    scroll-margin-top: 10vh;
 
     /* outline: 1px dashed #aaa; */
   }
 
-  .icon-list {
+  .row {
+    width: 100%;
+  }
+  
+  .groups {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* the columns that fit are centered, and the icons fill them from the left */
+  .icon-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 92px);
+    justify-content: center;
     gap: 16px 8px;
+  }
+
+  /* each group's name, above its icons */
+  .title {
+    font-weight: bold;
+    grid-column: 1 / -1;
+    margin: 18px 0 2px;
+  }
+
+  @media (max-width: 700px) {
+    .title {
+      text-align: center;
+    }
   }
 
   .skill {
@@ -124,5 +150,11 @@ const groups = [
 
   .container h1 {
     text-align: center;
+  }
+
+  @media (max-width: 948px) {
+    .container {
+      padding: 0 24px;
+    }
   }
 </style>

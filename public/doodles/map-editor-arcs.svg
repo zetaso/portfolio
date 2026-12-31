@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" fill="none" stroke="#000">
+  <!-- a map editor: options on the left, and only arcs on the map -->
+  <path d="M8 10 L192 10 L192 150 L8 150 Z M62 10 L62 150" />
+  <path d="M18 20 L30 20 L30 32 L18 32 Z M38 26 L53 26" />
+  <path d="M18 46 L30 46 L30 58 L18 58 Z M38 52 L53 52" />
+  <path d="M18 72 L30 72 L30 84 L18 84 Z M38 78 L53 78" />
+  <path d="M18 98 L30 98 L30 110 L18 110 Z M38 104 L53 104 M20 104 L24 108 L33 95" />
+  <path d="M18 124 L30 124 L30 136 L18 136 Z M38 130 L53 130" />
+  <path d="M76 132 C82 60 120 34 176 40" />
+  <path d="M76 132 C92 82 130 66 178 84" />
+  <path d="M76 132 C100 104 140 100 172 122" />
+  <path d="M100 28 C122 14 158 18 176 40" />
+</svg>
