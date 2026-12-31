@@ -121,7 +121,7 @@ const en = {
       },
       site: {
         name: "cetaceo.dev",
-        text: "this very site! its doodles are redrawn eight times per second to look alive, in english and spanish",
+        text: "it's this web portfolio. the doodles are redrawn eight times per second to look animated, and i wanted to keep a minimalist style. the site has english and spanish versions",
       },
     },
   },

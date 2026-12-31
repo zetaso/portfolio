@@ -114,7 +114,7 @@ const es: Dictionary = {
       },
       site: {
         name: "cetaceo.dev",
-        text: "¡este mismo sitio! sus dibujos se redibujan ocho veces por segundo para verse vivos, en inglés y español",
+        text: "es este portafolio web. los dibujos se redibujan ocho veces por segundo para verse animados, y me interesaba mantener un estilo minimalista. el sitio tiene versiones en inglés y español",
       },
     },
   },
